@@ -248,8 +248,17 @@ def stage_panel(p: dict) -> str:
                      f"   🌍 {code(p.get('tk_proxies', 0))} proxies")
 
     if stage == "batch_download":
-        lines.append(f"📂 {bold('Files')}   {code('%d/%d' % (p.get('files_done', 0), p.get('files_total', 0)))} loaded"
+        # "loaded" counts the files that really are on disk. A file that
+        # failed is shown separately, so the card can never claim more
+        # loaded files than the batch holds.
+        done = int(p.get("files_done", 0) or 0)
+        total = int(p.get("files_total", 0) or 0)
+        bad = int(p.get("files_failed", 0) or 0)
+        lines.append(f"📂 {bold('Files')}   {code('%d/%d' % (done, total))} loaded"
                      f"   💾 {code(p.get('total', '?'))}")
+        if bad:
+            lines.append(f"❌ {bold('Failed')} {code(str(bad))}"
+                         f"   ⏳ {code(p.get('note') or 'some files did not download')}")
         lines.append(f"📥 {code(p.get('got', '0 B'))} / {code(p.get('total', '?'))}"
                      f"   ⚡ {code(p.get('speed', '-'))}   ⏱ {code(p.get('elapsed', '-'))}")
         if p.get("file"):
@@ -257,8 +266,11 @@ def stage_panel(p: dict) -> str:
         if p.get("note"):
             lines.append(f"⏳ {code(p['note'])}")
     elif p.get("batch_total"):
+        bad = int(p.get("batch_failed", 0) or 0)
         lines.append(f"📂 {bold('Batch')}   {code(p.get('batch_files', '-'))} files loaded"
                      f"   💾 {code(p.get('batch_total'))}")
+        if bad:
+            lines.append(f"❌ {bold('Failed')} {code(str(bad))}")
 
     if stage == "error" and p.get("err"):
         lines.append(f"⚠️ {bold('Error')}: {code(p.get('err'))}")
@@ -675,9 +687,12 @@ def download(url):
         # roughly connections x per-connection rate. 32 was chosen while the
         # relay still advertised a 64 KB TCP window and per-connection rate
         # was tiny; after the host TCP buffers were raised the relay can feed
-        # more streams. 64 stays well below the edge's ~344-connection cap
-        # even with four files downloading at once.
+        # more streams.
         split_count = 96 if is_internal else 16
+    # The relay has a fixed number of Telegram session slots. More
+    # connections than that only queue up behind the session semaphore, so
+    # the budget of the job caps the number of streams.
+    split_count = max(1, min(split_count, job_budget()))
     engine_name = "aria2c (%d-stream falloc)" % split_count if use_aria else "fast-parallel"
     st("download", 4, engine=engine_name, file=fname, size=fsize)
     t0 = time.time()
@@ -758,13 +773,18 @@ def download(url):
        dl_time=ft(time.time() - t0))
     return Path(found)
 
-def fast_parallel_dl(url, dest, fname=None, fsize=0, t0=None, progress_cb=None):
+def fast_parallel_dl(url, dest, fname=None, fsize=0, t0=None, progress_cb=None,
+                     conn_cap=None):
     """High-throughput multi-connection parallel segment downloader using atomic
     posix_fallocate + direct os.pwrite without seeking or locking races.
 
     progress_cb, when given, receives the number of bytes that were just
     written. The batch downloader uses it to publish one aggregate progress
-    line for the whole set instead of one line per file."""
+    line for the whole set instead of one line per file.
+
+    conn_cap limits how many connections this one download may open. The
+    batch downloader uses it to share one global connection budget between
+    the files that download at the same time."""
     import urllib.request, concurrent.futures
     t0 = t0 or time.time()
     dest = Path(dest)
@@ -821,6 +841,13 @@ def fast_parallel_dl(url, dest, fname=None, fsize=0, t0=None, progress_cb=None):
             workers = 0
         if workers <= 0:
             workers = 96 if is_internal else min(16, max(4, (os.cpu_count() or 4) * 2))
+        # The batch shares one connection budget between the files that run
+        # at the same time, so a single file may never take all of it.
+        if conn_cap is None:
+            conn_cap = job_budget()
+        if conn_cap and conn_cap > 0:
+            workers = min(workers, int(conn_cap))
+        workers = max(1, workers)
         # The segment size is independent of the number of connections.
         #
         # One segment per connection (file_size / connections) is the fastest
@@ -854,6 +881,8 @@ def fast_parallel_dl(url, dest, fname=None, fsize=0, t0=None, progress_cb=None):
             off = seg_end + 1
         seg_total = seg_queue.qsize()
 
+        gate = range_gate()
+
         def fetch_segment(w_idx, start, end):
             """Fetch one segment, resuming from where it stopped.
 
@@ -871,6 +900,10 @@ def fast_parallel_dl(url, dest, fname=None, fsize=0, t0=None, progress_cb=None):
                 if attempts > 20:
                     break
                 if stop(): return False
+                # One connection slot for the whole segment: the gate is the
+                # global cap of the job, so the files of a batch can never
+                # open more connections together than the relay can serve.
+                gate.acquire()
                 try:
                     w_req = urllib.request.Request(final_url, headers={
                         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
@@ -909,6 +942,8 @@ def fast_parallel_dl(url, dest, fname=None, fsize=0, t0=None, progress_cb=None):
                                        elapsed=ft(el), file=out_name, size=total_size)
                 except Exception:
                     pass
+                finally:
+                    gate.release()
                 # Either the stream ended early or the request failed: the
                 # segment is incomplete, so resume it from where it stopped.
                 time.sleep(min(0.5 * attempts, 5))
@@ -2263,9 +2298,15 @@ def finish(task, stage, **extra):
                         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
                         "📦 <b>Status:</b> Batch processed",
                         f"🔧 <b>Mode:</b> <code>{mode}</code>",
-                        f"📁 <b>Files:</b> <code>{extra.get('files', 0)}</code>",
+                        f"📁 <b>Files:</b> <code>{extra.get('batch_files_ok', extra.get('files', 0))}"
+                        f" / {extra.get('batch_files_total', extra.get('files', 0))}</code> loaded",
                         f"💾 <b>Total size:</b> <code>{fs(extra.get('bytes', 0))}</code>",
                     ]
+                    nfail = int(extra.get("batch_files_failed", 0) or 0)
+                    if nfail:
+                        lines.append(f"❌ <b>Failed:</b> <code>{nfail}</code> file(s)")
+                        for d in (extra.get("batch_failed_detail") or [])[:5]:
+                            lines.append(f"   • <code>{esc(d)}</code>")
                     if extra.get("total"):
                         lines.append(f"🔎 <b>Entries:</b> <code>{extra.get('total')}</code>")
                     if extra.get("reach") is not None:
@@ -2342,7 +2383,9 @@ def finish(task, stage, **extra):
                              "ck_exp", "ck_dead", "ck_err", "ck_zip", "ck_proxies",
                              "total", "reach", "invalid", "unreach",
                              "valid", "bad", "errors",
-                             "files", "bytes", "mode")})
+                             "files", "bytes", "mode",
+                             "batch_files_total", "batch_files_ok",
+                             "batch_files_failed", "batch_failed_detail")})
     payload["pubs"] = PB[3]
     report(payload)
     PB[1] = None
@@ -3046,6 +3089,48 @@ def process_vps(task):
 BATCH_DL_WORKERS = 5      # files pulled at the same time
 BATCH_SCAN_WORKERS = 64   # panels probed at the same time
 
+# The relay serves every range request from the same pool of Telegram
+# sessions. A batch that opens one full connection set per file at the same
+# time drowns the relay, so the connections of the whole batch share one
+# budget: the gate below is the hard cap, the per-file cap only keeps one
+# file from eating the whole budget.
+RANGE_BUDGET = 0
+try:
+    RANGE_BUDGET = int(os.environ.get("RELAY_RANGE_BUDGET") or "")
+except Exception:
+    RANGE_BUDGET = 0
+if RANGE_BUDGET <= 0:
+    RANGE_BUDGET = 96
+_range_sem = None
+_range_sem_lock = threading.Lock()
+
+
+def job_budget():
+    """How many range requests the job may have open at the same time.
+
+    The task payload wins over the environment: the bot knows how many
+    Telegram sessions the relay holds and can size the budget for it. The
+    relay serves every connection from a fixed number of session slots, so
+    opening more connections than that only queues them up behind the
+    semaphore and starves the sessions."""
+    budget = RANGE_BUDGET
+    try:
+        v = int(_TASK_.get("relay_budget") or 0)
+    except Exception:
+        v = 0
+    if v > 0:
+        budget = v
+    return max(4, budget)
+
+
+def range_gate():
+    """The global semaphore every range request of the job has to pass."""
+    global _range_sem
+    with _range_sem_lock:
+        if _range_sem is None:
+            _range_sem = threading.Semaphore(job_budget())
+        return _range_sem
+
 
 
 def prefer_direct(url, fallback):
@@ -3106,9 +3191,21 @@ def batch_download(files):
         except Exception:
             pass
 
+    # The batch shares one global connection budget between the files that
+    # download at the same time. Each file may use at most its fair share,
+    # so five files at a time cannot open five times the allowed number of
+    # connections together.
+    budget = job_budget()
+    per_file_cap = max(4, budget // max(1, BATCH_DL_WORKERS))
+
     lock = threading.Lock()
     done_bytes = [0]
-    done_files = [0]
+    # Three counters, never mixed: how many files were attempted, how many
+    # are really on disk and how many failed. Reporting an attempt as a
+    # success is what made the card claim three loaded files while only two
+    # of them could be scanned.
+    attempted = [0]
+    ok_files = [0]
     paths = [None] * len(files)
     errors = {}
     last_file = [None]
@@ -3128,7 +3225,9 @@ def batch_download(files):
         while not stop_pub.is_set():
             with lock:
                 got = done_bytes[0]
-                fin = done_files[0]
+                fin = ok_files[0]
+                att = attempted[0]
+                bad = len(errors)
                 cur = last_file[0]
                 idle = time.time() - last_byte[0]
             el = max(0.001, time.time() - t0)
@@ -3148,30 +3247,54 @@ def batch_download(files):
             if total_bytes:
                 pct = int(got * 68 // total_bytes)
             else:
-                pct = int(fin * 68 // max(1, len(files)))
+                pct = int(att * 68 // max(1, len(files)))
             tick("batch_download", min(pct, 68),
                  files_done=fin, files_total=len(files),
+                 files_failed=bad,
                  got=fs(got), total=fs(total_bytes) if total_bytes else "?",
                  speed=(fs(rate) + "/s") if rate > 0 else "-",
                  elapsed=ft(el),
                  file=cur or "",
                  note=note,
                  batch_files="%d/%d" % (fin, len(files)),
+                 batch_failed=bad,
                  batch_total=fs(total_bytes) if total_bytes else "?")
             stop_pub.wait(2.0)
 
     def one(idx, spec):
         url = prefer_direct(spec.get("url"), spec.get("fallback_url"))
         if not url:
+            # Without a link there is nothing to fetch. The file must still be
+            # counted, otherwise the card claims a clean batch.
+            with lock:
+                errors[idx] = "no download link"
+                attempted[0] += 1
+                att = attempted[0]
+                bad = len(errors)
+            tick("batch_download", int(att * 68 // max(1, len(files))),
+                 files_done=ok_files[0], files_total=len(files),
+                 files_failed=bad,
+                 got=fs(done_bytes[0]), total=fs(total_bytes) if total_bytes else "?",
+                 speed=(fs(cur_rate[0]) + "/s") if cur_rate[0] > 0 else "-",
+                 elapsed=ft(time.time() - t0),
+                 file=spec.get("name") or "",
+                 note="no download link",
+                 batch_files="%d/%d" % (ok_files[0], len(files)),
+                 batch_failed=bad,
+                 batch_total=fs(total_bytes) if total_bytes else "?")
             return
         name = spec.get("name") or ""
         try:
             src, fname, fsize, err = resolve(url)
         except Exception as e:
-            errors[idx] = str(e)[:90]
+            with lock:
+                errors[idx] = str(e)[:90]
+                attempted[0] += 1
             return
         if err:
-            errors[idx] = str(err)[:90]
+            with lock:
+                errors[idx] = str(err)[:90]
+                attempted[0] += 1
             return
         if not fname:
             fname = name or ("file_%d.bin" % (idx + 1))
@@ -3191,7 +3314,23 @@ def batch_download(files):
                 last_file[0] = out_name
                 last_byte[0] = time.time()
 
-        path = fast_parallel_dl(src, dest, out_name, fsize, t0, progress_cb=cb)
+        try:
+            path = fast_parallel_dl(src, dest, out_name, fsize, t0, progress_cb=cb,
+                                    conn_cap=per_file_cap)
+        except Exception as e:
+            # An exception used to leave the file out of the batch entirely:
+            # it was neither downloaded nor counted as a failure, so the card
+            # claimed a clean batch. It has to be a failed file.
+            with lock:
+                errors[idx] = ("download error: %s" % str(e))[:90]
+                attempted[0] += 1
+            try:
+                (dest / out_name).unlink(missing_ok=True)
+            except Exception:
+                pass
+            return
+        with lock:
+            attempted[0] += 1
         if path and os.path.isfile(path):
             paths[idx] = path
         else:
@@ -3201,26 +3340,34 @@ def batch_download(files):
                 (dest / out_name).unlink(missing_ok=True)
             except Exception:
                 pass
-            errors[idx] = "download incomplete"
+            with lock:
+                errors[idx] = "download incomplete"
         with lock:
-            done_files[0] += 1
+            if paths[idx]:
+                ok_files[0] += 1
             got = done_bytes[0]
-            fin = done_files[0]
+            fin = ok_files[0]
+            att = attempted[0]
+            bad = len(errors)
             last_file[0] = out_name
         el = max(0.001, time.time() - t0)
-        pct = int(got * 68 // total_bytes) if total_bytes else int(fin * 68 // max(1, len(files)))
+        pct = int(got * 68 // total_bytes) if total_bytes else int(att * 68 // max(1, len(files)))
         tick("batch_download", min(pct, 68),
              files_done=fin, files_total=len(files),
+             files_failed=bad,
              got=fs(got), total=fs(total_bytes) if total_bytes else "?",
              speed=(fs(cur_rate[0]) + "/s") if cur_rate[0] > 0 else "-",
              elapsed=ft(el), file=out_name,
              batch_files="%d/%d" % (fin, len(files)),
+             batch_failed=bad,
              batch_total=fs(total_bytes) if total_bytes else "?")
 
     st("batch_download", 2, files_done=0, files_total=len(files),
+       files_failed=0,
        got=fs(0), total=fs(total_bytes) if total_bytes else "?",
        speed="-", elapsed="0s",
        batch_files="0/%d" % len(files),
+       batch_failed=0,
        batch_total=fs(total_bytes) if total_bytes else "?")
 
     pub = threading.Thread(target=publisher, daemon=True)
@@ -3255,14 +3402,18 @@ def _batch_hits(paths, virtl=False):
     return hits
 
 
-def batch_panels(task, paths, virtl=False, total_bytes=0):
+def batch_panels(task, paths, virtl=False, total_bytes=0, dl_failed=None,
+                 files_total=0):
     """Scan every file for panels and probe them all — one combined report."""
+    dl_failed = dl_failed or {}
     t0 = time.time()
     probe = virtl_probe if virtl else vps_probe
     label = "VPS VIRTUALIZER" if virtl else "VPS PROMOX"
 
     st("scan", 72, msg="filtering the panel lines (streamed)…",
-       files_total=len(paths))
+       files_total=files_total or len(paths),
+       files_done=len(paths),
+       files_failed=len(dl_failed))
     found = _batch_hits(paths, virtl=virtl)
     if not found:
         finish(task, "error", err="no %s panel url:user:pass lines in the batch"
@@ -3295,6 +3446,8 @@ def batch_panels(task, paths, virtl=False, total_bytes=0):
     with open(rf, "w", encoding="utf-8", errors="ignore") as fh:
         fh.write("=== %s — BATCH SUMMARY ===\n"
                  "Files       : %d\n"
+                 "Loaded      : %d\n"
+                 "Failed      : %d\n"
                  "Extracted   : %d\n"
                  "Reachable   : %d\n"
                  "Not %s : %d\n"
@@ -3303,7 +3456,8 @@ def batch_panels(task, paths, virtl=False, total_bytes=0):
                  "=== REACHABLE ===\n%s\n"
                  "=== NOT %s ===\n%s\n"
                  "=== DEAD / UNREACHABLE ===\n%s\n" % (
-                     label, len(paths), len(found), len(ok),
+                     label, files_total or len(paths), len(paths),
+                     len(dl_failed), len(found), len(ok),
                      "VIRTUALIZER" if virtl else "PROXMOX", len(inval), len(dead),
                      time.strftime("%Y-%m-%d %H:%M:%S"),
                      "".join("%s:%s:%s  (%s)\n" % (e[0], e[1], e[2], src) for (src, e, _n) in ok),
@@ -3322,11 +3476,19 @@ def batch_panels(task, paths, virtl=False, total_bytes=0):
         upload(wf, "✅ %s — %s working panels" % (label, len(ok)))
     finish(task, "done", total=len(found), reach=len(ok),
            invalid=len(inval), unreach=len(dead), sent=1 if sent else 0,
-           files=len(paths), bytes=total_bytes, mode=task.get("mode"))
+           files=len(paths), bytes=total_bytes, mode=task.get("mode"),
+           batch_files_total=files_total or len(paths),
+           batch_files_ok=len(paths),
+           batch_files_failed=len(dl_failed),
+           batch_failed_detail=[("%s: %s" % (f, dl_failed[f])) for f in list(dl_failed)[:5]])
 
 
-def batch_extract(task, paths, total_bytes=0):
+def batch_extract(task, paths, total_bytes=0, dl_failed=None, files_total=0):
     """Extract every archive of the batch, then search the whole set at once."""
+    # dl_failed: the files that never made it to disk. It is not the same
+    # thing as the "failed" list of deliver(), which holds the archives
+    # that could not be packed.
+    dl_failed = dl_failed or {}
     passwords = task.get("passwords") or []
     root = WORK / "bex"
     shutil.rmtree(root, ignore_errors=True)
@@ -3339,7 +3501,8 @@ def batch_extract(task, paths, total_bytes=0):
             return
         st("extract", 72 + int(i * 8 / max(1, len(paths))),
            msg="extracting %s" % os.path.basename(p),
-           files_done=i, files_total=len(paths))
+           files_done=i, files_total=files_total or len(paths),
+           files_failed=len(dl_failed))
         ok, why = extract(p, root / ("%02d" % i), passwords)
         if ok:
             opened += 1
@@ -3412,7 +3575,12 @@ def batch_extract(task, paths, total_bytes=0):
            tok_total=tok_total, tok_parts=tok_parts,
            js_total=js_total, js_parts=js_parts,
            sec_total=sec_total, sec_parts=sec_parts, files=len(paths),
-           bytes=total_bytes, mode=task.get("mode"), **ck)
+           bytes=total_bytes, mode=task.get("mode"),
+           batch_files_total=files_total or len(paths),
+           batch_files_ok=len(paths),
+           batch_files_failed=len(dl_failed),
+           batch_failed_detail=[("%s: %s" % (f, dl_failed[f])) for f in list(dl_failed)[:5]],
+           **ck)
 
 
 def process_batch(task):
@@ -3434,19 +3602,31 @@ def process_batch(task):
     if stop():
         finish(task, "cancelled", err="cancelled")
         return
+    # The failures are kept under their file name: they must reach the final
+    # card, not only the error path of a fully failed batch.
+    failed_by_name = {}
+    for k, v in (errors or {}).items():
+        try:
+            nm = (files[k].get("name") or ("file %d" % (k + 1)))
+        except Exception:
+            nm = "file %d" % (k + 1)
+        failed_by_name[nm] = v
     if not paths:
-        detail = "; ".join("%s: %s" % (files[k].get("name") or k, v)
-                           for k, v in list(errors.items())[:3])
+        detail = "; ".join("%s: %s" % (nm, v)
+                           for nm, v in list(failed_by_name.items())[:3])
         finish(task, "error", err="every file failed to download"
                + (" (%s)" % detail if detail else ""))
         return
 
     if mode == "vps_promox":
-        batch_panels(task, paths, virtl=False, total_bytes=total_bytes)
+        batch_panels(task, paths, virtl=False, total_bytes=total_bytes,
+                     dl_failed=failed_by_name, files_total=len(files))
     elif mode == "vps_virtl":
-        batch_panels(task, paths, virtl=True, total_bytes=total_bytes)
+        batch_panels(task, paths, virtl=True, total_bytes=total_bytes,
+                     dl_failed=failed_by_name, files_total=len(files))
     elif mode == "extract":
-        batch_extract(task, paths, total_bytes=total_bytes)
+        batch_extract(task, paths, total_bytes=total_bytes,
+                      dl_failed=failed_by_name, files_total=len(files))
     else:
         finish(task, "error", err="unknown batch mode %r" % mode)
 

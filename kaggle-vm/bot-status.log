@@ -5,3 +5,12 @@
 2026/11/28 21:04:50 [Pool] Starting background warmup for 4 worker bot tokens...
 2026/11/28 21:04:50 [HTTPServer] Warning: failed to parse templates from web/template: html/template: pattern matches no files: `web/template/*.html`
 2026/11/28 21:04:50 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/11/28 21:04:50 [Tunnel] Started cloudflared tunnel process (PID: 2227)
+2026/11/28 21:04:51 [SessionPool] Session authenticated: token ...MJD7wI
+2026/11/28 21:04:51 [SessionPool] Session authenticated: token ...m-SIvc
+2026/11/28 21:04:52 [SessionPool] Session authenticated: token ...QH8yj8
+2026/11/28 21:04:53 [Tunnel] Detected quick tunnel endpoint: https://comm-catherine-strand-oven.trycloudflare.com (verifying DNS & health...)
+2026/11/28 21:04:55 [Pool] Multi-token startup complete. 3 active sessions in rotation.
+2026/11/28 21:04:58 [Tunnel] ✅ Active & verified public stream URL: https://comm-catherine-strand-oven.trycloudflare.com
+2026/11/28 21:05:03 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+stream url: https://comm-catherine-strand-oven.trycloudflare.com

@@ -14,3 +14,4 @@
 2026/11/28 21:04:58 [Tunnel] ✅ Active & verified public stream URL: https://comm-catherine-strand-oven.trycloudflare.com
 2026/11/28 21:05:03 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
 2026/11/28 21:05:13 [BotManager] Notice: timeout waiting for bot startup
+2026/11/28 21:05:34 [Bot] login attempt 2/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s

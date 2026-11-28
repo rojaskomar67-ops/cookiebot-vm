@@ -3417,7 +3417,13 @@ def batch_panels(task, paths, virtl=False, total_bytes=0, dl_failed=None,
     found = _batch_hits(paths, virtl=virtl)
     if not found:
         finish(task, "error", err="no %s panel url:user:pass lines in the batch"
-               % ("virtualizer" if virtl else "proxmox"))
+               % ("virtualizer" if virtl else "proxmox"),
+               files=len(paths), mode=task.get("mode"),
+               batch_files_total=files_total or len(paths),
+               batch_files_ok=len(paths),
+               batch_files_failed=len(dl_failed),
+               batch_failed_detail=[("%s: %s" % (f, dl_failed[f]))
+                                   for f in list(dl_failed)[:5]])
         return
 
     st("vps_probe", 74, total=len(found), ok=0, invalid=0, dead=0)
@@ -3510,7 +3516,13 @@ def batch_extract(task, paths, total_bytes=0, dl_failed=None, files_total=0):
             sys.stdout.write("extract failed for %s: %s\n" % (p, why))
             sys.stdout.flush()
     if not opened:
-        finish(task, "error", err="no archive of the batch could be extracted")
+        finish(task, "error", err="no archive of the batch could be extracted",
+               files=len(paths), mode=task.get("mode"),
+               batch_files_total=files_total or len(paths),
+               batch_files_ok=len(paths),
+               batch_files_failed=len(dl_failed),
+               batch_failed_detail=[("%s: %s" % (f, dl_failed[f]))
+                                   for f in list(dl_failed)[:5]])
         return
     if stop():
         finish(task, "cancelled")
@@ -3615,7 +3627,13 @@ def process_batch(task):
         detail = "; ".join("%s: %s" % (nm, v)
                            for nm, v in list(failed_by_name.items())[:3])
         finish(task, "error", err="every file failed to download"
-               + (" (%s)" % detail if detail else ""))
+               + (" (%s)" % detail if detail else ""),
+               files=0, mode=task.get("mode"),
+               batch_files_total=len(files),
+               batch_files_ok=0,
+               batch_files_failed=len(failed_by_name),
+               batch_failed_detail=[("%s: %s" % (nm, v))
+                                   for nm, v in list(failed_by_name.items())[:5]])
         return
 
     if mode == "vps_promox":

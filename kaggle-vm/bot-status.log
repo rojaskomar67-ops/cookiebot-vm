@@ -1,7 +1,3 @@
-2026/11/30 17:46:14 [HTTPServer] served 39.1 MB in 33.1s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 17:46:15 [HTTPServer] served 39.1 MB in 33.2s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 17:46:15 [HTTPServer] served 39.1 MB in 33.3s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 17:46:15 [HTTPServer] served 39.1 MB in 33.7s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
 2026/11/30 17:46:15 [HTTPServer] served 39.1 MB in 33.8s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
 2026/11/30 17:46:16 [HTTPServer] served 39.1 MB in 34.2s = 1.1 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
 2026/11/30 17:46:16 [Relay] telegram 46.6 MB/s, clients 63.5 MB/s, ratio 1.36x
@@ -58,3 +54,7 @@
 2026/11/30 17:46:34 [HTTPServer] served 39.1 MB in 52.6s = 0.7 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
 2026/11/30 17:46:34 [HTTPServer] served 39.1 MB in 52.0s = 0.8 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
 2026/11/30 17:46:34 [HTTPServer] served 39.1 MB in 51.8s = 0.8 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 17:46:34 [HTTPServer] served 39.1 MB in 53.1s = 0.7 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 17:46:35 [HTTPServer] served 39.1 MB in 53.1s = 0.7 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 17:46:35 [HTTPServer] served 39.1 MB in 52.8s = 0.7 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 17:46:46 [Relay] telegram 0.0 MB/s, clients 8.7 MB/s, ratio 130530944.00x

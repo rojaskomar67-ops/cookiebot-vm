@@ -1,4 +1,3 @@
-2026/11/30 18:10:42 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 420: FLOOD_WAIT (1571) - retrying in 26m11s
 2026/11/30 18:10:43 [SessionPool] Session authenticated: token ...jNcARk
 2026/11/30 18:10:49 [SessionPool] Session authenticated: token ...l2Zg2o
 2026/11/30 18:10:50 [BotManager] Notice: timeout waiting for bot startup
@@ -58,3 +57,4 @@
 2026/11/30 18:18:42 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 18:18:57 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 18:19:12 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 18:19:27 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

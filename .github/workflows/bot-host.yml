@@ -28,21 +28,21 @@ jobs:
           cloudflared --version
 
       # The relay holds one TCP connection per MTProto session and multiplexes
-      # every upload.getFile on it, so a single connection carries roughly
-      # window / RTT to the DC. The stock hosted-runner buffers advertise a
-      # small window (rmem_max 4 MiB) and the autotuner keeps it there even
-      # after the limit is raised, which caps the whole relay at a few MB/s.
-      # Raising the buffers and turning the autotuner off is what buys the
-      # bandwidth on this host.
+      # every upload.getFile on it, so one connection carries roughly
+      # window / RTT to the DC. The bin channel sits on DC5, a long way from
+      # the runner, and the stock window there is small: a 1 MiB chunk then
+      # arrives at a few hundred KB/s. A large receive window is what buys the
+      # bandwidth, so the limits are raised and the per-socket default is set
+      # to 4 MB (the middle value is the window a socket starts with).
       - name: tune host TCP buffers
         run: |
           sudo sysctl -w \
             net.core.rmem_max=67108864 \
             net.core.wmem_max=67108864 \
             net.ipv4.tcp_moderate_rcvbuf=0 \
-            'net.ipv4.tcp_rmem=4096 87380 4194304' \
-            'net.ipv4.tcp_wmem=4096 16384 4194304'
-          sysctl net.core.rmem_max net.core.wmem_max net.ipv4.tcp_moderate_rcvbuf net.ipv4.tcp_rmem
+            'net.ipv4.tcp_rmem=4096 4194304 67108864' \
+            'net.ipv4.tcp_wmem=4096 4194304 67108864'
+          sysctl net.core.rmem_max net.core.wmem_max net.ipv4.tcp_moderate_rcvbuf net.ipv4.tcp_rmem net.ipv4.tcp_wmem
 
       - name: fetch and decrypt the runtime payload
         env:

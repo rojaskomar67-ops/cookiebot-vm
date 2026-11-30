@@ -39,3 +39,17 @@
 2026/11/30 16:46:16 [SessionPool] Session authenticated: token ...MJD7wI
 2026/11/30 16:46:17 [SessionPool] Session authenticated: token ...D8oPyU
 2026/11/30 16:46:18 [SessionPool] Session authenticated: token ...MJD7wI
+2026/11/30 16:46:19 [SessionPool] Session authenticated: token ...MJD7wI
+2026/11/30 16:46:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 16:46:20 [SessionPool] Session authenticated: token ...QH8yj8
+2026/11/30 16:46:21 [SessionPool] Session authenticated: token ...QH8yj8
+2026/11/30 16:46:22 [SessionPool] Session authenticated: token ...QH8yj8
+2026/11/30 16:46:23 [SessionPool] Notice: Token ...l2Zg2o handshake still in progress (exceeded 30s), continuing in background
+2026/11/30 16:46:23 [SessionPool] Session authenticated: token ...D8oPyU
+2026/11/30 16:46:24 [SessionPool] Session authenticated: token ...m-SIvc
+2026/11/30 16:46:25 [SessionPool] Session authenticated: token ...m-SIvc
+2026/11/30 16:46:26 [SessionPool] Session authenticated: token ...m-SIvc
+2026/11/30 16:46:29 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/11/30 16:46:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 16:46:35 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/11/30 16:46:35 [Pool] Multi-token startup complete. 35 active sessions in rotation.

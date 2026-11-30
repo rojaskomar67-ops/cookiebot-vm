@@ -1,4 +1,3 @@
-2026/11/30 17:01:44 [Streamer] start msg 283 bytes 20971512-21845324 on 35 session(s)
 2026/11/30 17:01:45 [HTTPServer] served 0.8 MB in 1.1s = 0.8 MB/s (bench.bin)
 2026/11/30 17:01:45 [HTTPServer] served 0.8 MB in 1.1s = 0.8 MB/s (bench.bin)
 2026/11/30 17:01:45 [HTTPServer] served 0.8 MB in 1.1s = 0.8 MB/s (bench.bin)
@@ -58,3 +57,4 @@
 2026/11/30 17:05:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 17:05:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 17:05:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 17:06:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

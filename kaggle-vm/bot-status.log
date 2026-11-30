@@ -1,6 +1,3 @@
-2026/11/30 16:45:46 [SessionPool] Session authenticated: token ...jNcARk
-2026/11/30 16:45:47 [Bot] Logged in as @Ksksksksk99999_bog_bot (ID: 9150856193)
-2026/11/30 16:45:47 [BotManager] Resolved AccessHash for channel 4339732111: 207857092595055810 (via ChannelsGetChannels)
 2026/11/30 16:45:48 [Runner] GitHub authenticated as rojaskomar67-ops (repo: rojaskomar67-ops/cookiebot-vm)
 2026/11/30 16:45:48 [SessionPool] Session authenticated: token ...W8ucgY
 2026/11/30 16:45:49 [SessionPool] Session authenticated: token ...xIPEH4
@@ -58,3 +55,6 @@
 2026/11/30 16:51:21 [HTTPServer] document resolve failed for msg 1130: document location not found for msg 1130 in channel -1004339732111
 2026/11/30 16:51:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 16:51:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 16:52:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 16:52:05 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: )
+2026/11/30 16:52:07 [Streamer] start msg 282 bytes 0-41943039 on 35 session(s)

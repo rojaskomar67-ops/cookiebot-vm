@@ -1,29 +1,7 @@
-2026/11/30 11:54:34 ======================================================
-2026/11/30 11:54:34 ⚡ Sukuna ULP / Logs Master Bot (Go + Stream Engine)
-2026/11/30 11:54:34 ======================================================
-2026/11/30 11:54:34 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
-2026/11/30 11:54:34 [Pool] Starting background warmup for 4 worker bot tokens...
-2026/11/30 11:54:34 [HTTPServer] Warning: failed to parse templates from web/template: html/template: pattern matches no files: `web/template/*.html`
-2026/11/30 11:54:34 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
-2026/11/30 11:54:35 [Tunnel] Started cloudflared tunnel process (PID: 2416)
-2026/11/30 11:54:35 [SessionPool] Session authenticated: token ...m-SIvc
-2026/11/30 11:54:35 [SessionPool] Session authenticated: token ...MJD7wI
-2026/11/30 11:54:37 [SessionPool] Session authenticated: token ...QH8yj8
-2026/11/30 11:54:37 [Tunnel] cloudflared exited, restarting in 2s...
-2026/11/30 11:54:39 [Tunnel] Started cloudflared tunnel process (PID: 2425)
-2026/11/30 11:54:39 [Tunnel] cloudflared exited, restarting in 2s...
-2026/11/30 11:54:40 [Pool] Multi-token startup complete. 3 active sessions in rotation.
-2026/11/30 11:54:41 [Tunnel] Started cloudflared tunnel process (PID: 2432)
-2026/11/30 11:54:43 [Tunnel] cloudflared exited, restarting in 2s...
-2026/11/30 11:54:45 [Tunnel] Started cloudflared tunnel process (PID: 2445)
-2026/11/30 11:54:46 [Tunnel] cloudflared exited, restarting in 2s...
-2026/11/30 11:54:48 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
-2026/11/30 11:54:48 [Tunnel] Started cloudflared tunnel process (PID: 2453)
-2026/11/30 11:54:52 [Tunnel] Detected quick tunnel endpoint: https://newman-innovation-measure-daisy.trycloudflare.com (verifying DNS & health...)
-2026/11/30 11:54:55 [Tunnel] ✅ Active & verified public stream URL: https://newman-innovation-measure-daisy.trycloudflare.com
-2026/11/30 11:54:57 [BotManager] Notice: timeout waiting for bot startup
-2026/11/30 11:55:18 [Bot] login attempt 2/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
-2026/11/30 11:55:48 [Bot] login attempt 3/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
-2026/11/30 11:56:18 [Bot] login attempt 4/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
-2026/11/30 11:56:49 [Bot] login attempt 5/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
-2026/11/30 11:57:19 [Bot] login attempt 6/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/11/30 16:45:34 ======================================================
+2026/11/30 16:45:34 ⚡ Sukuna ULP / Logs Master Bot (Go + Stream Engine)
+2026/11/30 16:45:34 ======================================================
+2026/11/30 16:45:34 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
+2026/11/30 16:45:34 [Pool] Starting background warmup for 12 worker bot tokens...
+2026/11/30 16:45:34 [Runner] Direct download origin for task payloads: http://5.9.215.99:12000 (tunnel link kept as fallback)
+2026/11/30 16:45:34 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...

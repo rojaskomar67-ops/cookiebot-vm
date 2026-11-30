@@ -2818,6 +2818,66 @@ def write_working(path, entries, kind):
     return path
 
 
+def write_vps_all_working(proxmox, virtl):
+    """The working credentials of a combined scan, one file per panel kind.
+
+    The two kinds must never share a file: a Virtualizer panel fed into the
+    Proxmox checker (or the other way round) is a wrong probe against a
+    foreign port, and one scan must never overwrite the other's result."""
+    pw = write_working(str(OUT / "vps_all_proxmox_working.txt"),
+                       [e for e in proxmox], "VPS ALL — PROXMOX")
+    vw = write_working(str(OUT / "vps_all_virtl_working.txt"),
+                       [e for e in virtl], "VPS ALL — VIRTUALIZER")
+    return pw, vw
+
+
+def write_vps_all_report(path, title, p_total, p_ok, p_inval, p_dead,
+                          v_total, v_ok, v_inval, v_dead, extra_lines=(),
+                          src_of=None):
+    """Write the combined report: one section per panel kind.
+
+    The two kinds stay in separate sections, so the result of one scan can
+    never be mistaken for the other and neither can overwrite the other.
+
+    src_of maps a working entry to the file it came from. It is set for a
+    batch, where the same panel can appear in more than one file."""
+    def _entry(e, note, ok=False):
+        label = ("  [%s]" % src_of(e)) if src_of else ""
+        if ok:
+            return "%s:%s:%s%s\n" % (e[0], e[1], e[2], label)
+        return "%s:%s:%s  (%s)%s\n" % (e[0], e[1], e[2], note, label)
+
+    with open(path, "w", encoding="utf-8", errors="ignore") as fh:
+        fh.write("=== VPS ALL — %s ===\n" % title)
+        for line in extra_lines:
+            fh.write("%s\n" % line)
+        fh.write("Proxmox extracted     : %d\n"
+                 "Proxmox reachable     : %d\n"
+                 "Proxmox not proxmox   : %d\n"
+                 "Proxmox dead          : %d\n"
+                 "Virtualizer extracted : %d\n"
+                 "Virtualizer reachable : %d\n"
+                 "Virtualizer not virtl : %d\n"
+                 "Virtualizer dead      : %d\n"
+                 "Date                  : %s\n\n"
+                 "=== PROXMOX REACHABLE ===\n%s\n"
+                 "=== PROXMOX NOT PROXMOX ===\n%s\n"
+                 "=== PROXMOX DEAD / UNREACHABLE ===\n%s\n\n"
+                 "=== VIRTUALIZER REACHABLE ===\n%s\n"
+                 "=== VIRTUALIZER NOT VIRTUALIZER ===\n%s\n"
+                 "=== VIRTUALIZER DEAD / UNREACHABLE ===\n%s\n" % (
+                     p_total, len(p_ok), len(p_inval), len(p_dead),
+                     v_total, len(v_ok), len(v_inval), len(v_dead),
+                     time.strftime("%Y-%m-%d %H:%M:%S"),
+                     "".join(_entry(e, n, ok=True) for (e, n) in p_ok),
+                     "".join(_entry(e, n) for (e, n) in p_inval),
+                     "".join(_entry(e, n) for (e, n) in p_dead),
+                     "".join(_entry(e, n, ok=True) for (e, n) in v_ok),
+                     "".join(_entry(e, n) for (e, n) in v_inval),
+                     "".join(_entry(e, n) for (e, n) in v_dead)))
+    return path
+
+
 def tg_pull(fid, path):
     """Download a Telegram document with the injected BOT_TOKEN."""
     r = requests.get(TG_API + "getFile", params={"file_id": fid}, timeout=30)
@@ -3061,44 +3121,15 @@ def process_vps(task):
             finish(task, "cancelled"); return
 
         rf = OUT / "vps_all_results.txt"
-        with open(rf, "w", encoding="utf-8", errors="ignore") as fh:
-            fh.write("=== VPS ALL — SUMMARY ===\n"
-                     "Proxmox extracted     : %d\n"
-                     "Proxmox reachable     : %d\n"
-                     "Proxmox not proxmox   : %d\n"
-                     "Proxmox dead          : %d\n"
-                     "Virtualizer extracted : %d\n"
-                     "Virtualizer reachable : %d\n"
-                     "Virtualizer not virtl : %d\n"
-                     "Virtualizer dead      : %d\n"
-                     "Date                  : %s\n\n"
-                     "=== PROXMOX REACHABLE ===\n%s\n"
-                     "=== PROXMOX NOT PROXMOX ===\n%s\n"
-                     "=== PROXMOX DEAD / UNREACHABLE ===\n%s\n\n"
-                     "=== VIRTUALIZER REACHABLE ===\n%s\n"
-                     "=== VIRTUALIZER NOT VIRTUALIZER ===\n%s\n"
-                     "=== VIRTUALIZER DEAD / UNREACHABLE ===\n%s\n" % (
-                         len(proxmox_hits), len(p_ok), len(p_inval), len(p_dead),
-                         len(virtl_hits), len(v_ok), len(v_inval), len(v_dead),
-                         time.strftime("%Y-%m-%d %H:%M:%S"),
-                         "".join("%s:%s:%s\n" % e for (e, _n) in p_ok),
-                         "".join("%s:%s:%s  (%s)\n" % (e[0], e[1], e[2], n)
-                                 for (e, n) in p_inval),
-                         "".join("%s:%s:%s  (%s)\n" % (e[0], e[1], e[2], n)
-                                 for (e, n) in p_dead),
-                         "".join("%s:%s:%s\n" % e for (e, _n) in v_ok),
-                         "".join("%s:%s:%s  (%s)\n" % (e[0], e[1], e[2], n)
-                                 for (e, n) in v_inval),
-                         "".join("%s:%s:%s  (%s)\n" % (e[0], e[1], e[2], n)
-                                 for (e, n) in v_dead)))
+        write_vps_all_report(str(rf), "SUMMARY",
+                              len(proxmox_hits), p_ok, p_inval, p_dead,
+                              len(virtl_hits), v_ok, v_inval, v_dead)
         st("vps_pack", 99, total=total, ok=len(p_ok) + len(v_ok))
         sent = upload(str(rf),
                       "🖥🧪 VPS ALL — Proxmox %s/%s · Virtualizer %s/%s reachable"
                       % (len(p_ok), len(proxmox_hits), len(v_ok), len(virtl_hits)))
-        pw = write_working(str(OUT / "vps_all_proxmox_working.txt"),
-                           [e for (e, _n) in p_ok], "VPS ALL — PROXMOX")
-        vw = write_working(str(OUT / "vps_all_virtl_working.txt"),
-                           [e for (e, _n) in v_ok], "VPS ALL — VIRTUALIZER")
+        pw, vw = write_vps_all_working([e for (e, _n) in p_ok],
+                                       [e for (e, _n) in v_ok])
         sent2 = upload(pw, "✅ VPS ALL — %s working Proxmox panels" % len(p_ok)) if pw else 0
         sent3 = upload(vw, "✅ VPS ALL — %s working Virtualizer panels" % len(v_ok)) if vw else 0
         finish(task, "done", total=total, reach=len(p_ok) + len(v_ok),
@@ -3516,48 +3547,27 @@ def batch_panels_all(task, paths, total_bytes=0):
         return
 
     rf = OUT / "vps_all_results.txt"
-    with open(rf, "w", encoding="utf-8", errors="ignore") as fh:
-        fh.write("=== VPS ALL — BATCH SUMMARY ===\n"
-                 "Files              : %d\n"
-                 "Proxmox extracted   : %d\n"
-                 "Proxmox reachable   : %d\n"
-                 "Proxmox not proxmox : %d\n"
-                 "Proxmox dead        : %d\n"
-                 "Virtualizer extracted : %d\n"
-                 "Virtualizer reachable : %d\n"
-                 "Virtualizer not virtl : %d\n"
-                 "Virtualizer dead      : %d\n"
-                 "Date                : %s\n\n"
-                 "=== PROXMOX REACHABLE ===\n%s\n"
-                 "=== PROXMOX NOT PROXMOX ===\n%s\n"
-                 "=== PROXMOX DEAD / UNREACHABLE ===\n%s\n\n"
-                 "=== VIRTUALIZER REACHABLE ===\n%s\n"
-                 "=== VIRTUALIZER NOT VIRTUALIZER ===\n%s\n"
-                 "=== VIRTUALIZER DEAD / UNREACHABLE ===\n%s\n" % (
-                     len(paths), len(proxmox), len(p_ok), len(p_inval), len(p_dead),
-                     len(virtl), len(v_ok), len(v_inval), len(v_dead),
-                     time.strftime("%Y-%m-%d %H:%M:%S"),
-                     "".join("%s:%s:%s  [%s]\n" % (e[0], e[1], e[2], src)
-                             for (src, e, _n) in p_ok),
-                     "".join("%s:%s:%s  (%s)  [%s]\n" % (e[0], e[1], e[2], n, src)
-                             for (src, e, n) in p_inval),
-                     "".join("%s:%s:%s  (%s)  [%s]\n" % (e[0], e[1], e[2], n, src)
-                             for (src, e, n) in p_dead),
-                     "".join("%s:%s:%s  [%s]\n" % (e[0], e[1], e[2], src)
-                             for (src, e, _n) in v_ok),
-                     "".join("%s:%s:%s  (%s)  [%s]\n" % (e[0], e[1], e[2], n, src)
-                             for (src, e, n) in v_inval),
-                     "".join("%s:%s:%s  (%s)  [%s]\n" % (e[0], e[1], e[2], n, src)
-                             for (src, e, n) in v_dead)))
+    src_map = {}
+    for (src, e, _n) in list(p_ok) + list(p_inval) + list(p_dead) + list(v_ok) + list(v_inval) + list(v_dead):
+        src_map.setdefault(e, src)
+    write_vps_all_report(str(rf), "BATCH SUMMARY",
+                          len(proxmox),
+                          [(e, n) for (_s, e, n) in p_ok],
+                          [(e, n) for (_s, e, n) in p_inval],
+                          [(e, n) for (_s, e, n) in p_dead],
+                          len(virtl),
+                          [(e, n) for (_s, e, n) in v_ok],
+                          [(e, n) for (_s, e, n) in v_inval],
+                          [(e, n) for (_s, e, n) in v_dead],
+                          extra_lines=("Files              : %d" % len(paths),),
+                          src_of=lambda e: src_map.get(e, "?"))
 
     st("vps_pack", 99, total=total, ok=len(p_ok) + len(v_ok))
     sent = upload(str(rf),
                   "🖥🧪 VPS ALL — Proxmox %s/%s · Virtualizer %s/%s reachable"
                   % (len(p_ok), len(proxmox), len(v_ok), len(virtl)))
-    pf = write_working(str(OUT / "vps_all_proxmox_working.txt"),
-                       [e for (_src, e, _n) in p_ok], "VPS ALL — PROXMOX")
-    vf = write_working(str(OUT / "vps_all_virtl_working.txt"),
-                       [e for (_src, e, _n) in v_ok], "VPS ALL — VIRTUALIZER")
+    pf, vf = write_vps_all_working([e for (_src, e, _n) in p_ok],
+                                   [e for (_src, e, _n) in v_ok])
     if pf:
         upload(pf, "✅ VPS ALL — %s working Proxmox panels" % len(p_ok))
     if vf:

@@ -21,4 +21,4 @@
 2026/11/30 11:54:48 [Tunnel] Started cloudflared tunnel process (PID: 2453)
 2026/11/30 11:54:52 [Tunnel] Detected quick tunnel endpoint: https://newman-innovation-measure-daisy.trycloudflare.com (verifying DNS & health...)
 2026/11/30 11:54:55 [Tunnel] ✅ Active & verified public stream URL: https://newman-innovation-measure-daisy.trycloudflare.com
-stream url: https://newman-innovation-measure-daisy.trycloudflare.com
+2026/11/30 11:54:57 [BotManager] Notice: timeout waiting for bot startup

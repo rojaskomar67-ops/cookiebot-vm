@@ -1,53 +1,3 @@
-2026/11/30 17:53:09 [SessionPool] Session authenticated: token ...AYs8YA
-2026/11/30 17:53:09 [SessionPool] Session authenticated: token ...sdFASw
-2026/11/30 17:53:10 [SessionPool] Session authenticated: token ...AYs8YA
-2026/11/30 17:53:11 [SessionPool] Session authenticated: token ...sdFASw
-2026/11/30 17:53:11 [SessionPool] Session authenticated: token ...AYs8YA
-2026/11/30 17:53:12 [Tunnel] Detected quick tunnel endpoint: https://episode-chuck-distributors-nations.trycloudflare.com (verifying DNS & health...)
-2026/11/30 17:53:12 [SessionPool] Session authenticated: token ...sdFASw
-2026/11/30 17:53:12 [SessionPool] Session authenticated: token ...o9uj6I
-2026/11/30 17:53:13 [SessionPool] Session authenticated: token ...o9uj6I
-2026/11/30 17:53:14 [SessionPool] Session authenticated: token ...W8ucgY
-2026/11/30 17:53:14 [Tunnel] ✅ Active & verified public stream URL: https://episode-chuck-distributors-nations.trycloudflare.com
-2026/11/30 17:53:14 [Main] Cloudflare tunnel ready: https://episode-chuck-distributors-nations.trycloudflare.com
-2026/11/30 17:53:14 [SessionPool] Session authenticated: token ...o9uj6I
-2026/11/30 17:53:18 [SessionPool] Session authenticated: token ...jNcARk
-2026/11/30 17:53:20 [SessionPool] Session authenticated: token ...l2Zg2o
-2026/11/30 17:53:21 [SessionPool] Session authenticated: token ...W8ucgY
-2026/11/30 17:53:21 [Bot] Logged in as @Ksksksksk99999_bog_bot (ID: 9150856193)
-2026/11/30 17:53:21 [BotManager] Resolved AccessHash for channel 4339732111: 207857092595055810 (via ChannelsGetChannels)
-2026/11/30 17:53:22 [Runner] GitHub authenticated as rojaskomar67-ops (repo: rojaskomar67-ops/cookiebot-vm)
-2026/11/30 17:53:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:53:24 [SessionPool] Session authenticated: token ...jNcARk
-2026/11/30 17:53:25 [Runner] Workflow and worker.py deployed to rojaskomar67-ops/cookiebot-vm
-2026/11/30 17:53:27 [SessionPool] Session authenticated: token ...l2Zg2o
-2026/11/30 17:53:28 [SessionPool] Session authenticated: token ...W8ucgY
-2026/11/30 17:53:32 [SessionPool] Session authenticated: token ...jNcARk
-2026/11/30 17:53:34 [SessionPool] Session authenticated: token ...l2Zg2o
-2026/11/30 17:53:34 [SessionPool] Session authenticated: token ...xIPEH4
-2026/11/30 17:53:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:53:39 [SessionPool] Session authenticated: token ...3wzBLY
-2026/11/30 17:53:39 [SessionPool] Session authenticated: token ...D8oPyU
-2026/11/30 17:53:40 [SessionPool] Session authenticated: token ...xIPEH4
-2026/11/30 17:53:46 [SessionPool] Session authenticated: token ...3wzBLY
-2026/11/30 17:53:46 [SessionPool] Session authenticated: token ...D8oPyU
-2026/11/30 17:53:47 [SessionPool] Session authenticated: token ...xIPEH4
-2026/11/30 17:53:48 [SessionPool] Session authenticated: token ...MJD7wI
-2026/11/30 17:53:49 [SessionPool] Session authenticated: token ...MJD7wI
-2026/11/30 17:53:50 [SessionPool] Session authenticated: token ...MJD7wI
-2026/11/30 17:53:51 [SessionPool] Session authenticated: token ...QH8yj8
-2026/11/30 17:53:52 [SessionPool] Session authenticated: token ...3wzBLY
-2026/11/30 17:53:52 [SessionPool] Session authenticated: token ...D8oPyU
-2026/11/30 17:53:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:53:53 [SessionPool] Session authenticated: token ...QH8yj8
-2026/11/30 17:53:53 [SessionPool] Session authenticated: token ...m-SIvc
-2026/11/30 17:53:54 [SessionPool] Session authenticated: token ...QH8yj8
-2026/11/30 17:53:54 [SessionPool] Session authenticated: token ...m-SIvc
-2026/11/30 17:53:55 [SessionPool] Session authenticated: token ...m-SIvc
-2026/11/30 17:53:55 [Pool] Multi-token startup complete. 36 active sessions in rotation.
-2026/11/30 17:54:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:54:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:54:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 17:54:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 17:55:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 17:55:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
@@ -58,3 +8,53 @@
 2026/11/30 17:56:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 17:56:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 17:57:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=10485760-13107199)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=28835840-31457279)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=15728640-18350079)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=39321600-41943039)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=34078720-36700159)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=5242880-7864319)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=0-2621439)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=31457280-34078719)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=13107200-15728639)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=26214400-28835839)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=20971520-23592959)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=2621440-5242879)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=18350080-20971519)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=23592960-26214399)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=7864320-10485759)
+2026/11/30 17:57:16 [HTTPServer] GET /dl/85602a5a830a82467a30562d from 109.94.96.37 (Range: bytes=36700160-39321599)
+2026/11/30 17:57:17 [Streamer] start msg 283 bytes 10485760-13107199 on 36 session(s)
+2026/11/30 17:57:17 [Streamer] start msg 283 bytes 13107200-15728639 on 36 session(s)
+2026/11/30 17:57:17 [Streamer] start msg 283 bytes 39321600-41943039 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 28835840-31457279 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 34078720-36700159 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 31457280-34078719 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 15728640-18350079 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 0-2621439 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 26214400-28835839 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 18350080-20971519 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 5242880-7864319 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 23592960-26214399 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 2621440-5242879 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 36700160-39321599 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 20971520-23592959 on 36 session(s)
+2026/11/30 17:57:18 [Streamer] start msg 283 bytes 7864320-10485759 on 36 session(s)
+2026/11/30 17:57:21 [Streamer] slow chunk: ...W8ucgY#11 for 1048576 bytes (620 KB/s) offset 27262976
+2026/11/30 17:57:22 [HTTPServer] served 2.5 MB in 5.0s = 0.5 MB/s (bench.bin)
+2026/11/30 17:57:22 [HTTPServer] served 2.5 MB in 5.6s = 0.5 MB/s (bench.bin)
+2026/11/30 17:57:22 [Relay] telegram 1.7 MB/s, clients 0.9 MB/s, ratio 0.54x
+2026/11/30 17:57:22 [HTTPServer] served 2.5 MB in 5.7s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 5.2s = 0.5 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 5.9s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 6.0s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 5.7s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 5.6s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 5.8s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 6.0s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 6.3s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 6.2s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 6.2s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 6.1s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 6.3s = 0.4 MB/s (bench.bin)
+2026/11/30 17:57:23 [HTTPServer] served 2.5 MB in 6.4s = 0.4 MB/s (bench.bin)

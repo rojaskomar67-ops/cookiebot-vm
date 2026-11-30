@@ -14,4 +14,6 @@
 2026/11/30 02:02:15 [Pool] Multi-token startup complete. 3 active sessions in rotation.
 2026/11/30 02:02:18 [Tunnel] Detected quick tunnel endpoint: https://blank-caused-cannon-analysis.trycloudflare.com (verifying DNS & health...)
 2026/11/30 02:02:24 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/11/30 02:02:32 [BotManager] Notice: timeout waiting for bot startup
+2026/11/30 02:02:38 [Tunnel] Notice: Proceeding with tunnel https://blank-caused-cannon-analysis.trycloudflare.com
 stream url: https://blank-caused-cannon-analysis.trycloudflare.com

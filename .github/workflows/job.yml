@@ -39,11 +39,4 @@ jobs:
           TASK_KEY: ${{ secrets.RUNNER_TASK_KEY }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           PYTHONUNBUFFERED: "1"
-          # Connections per relay file. The Cloudflare edge meters every
-          # connection on its own, so the aggregate scales with the number of
-          # connections up to a point and then falls off: 24 range requests
-          # measured 10.4 MB/s against the deployed relay, while 48 and 96
-          # dropped to 6.6 and 4.0 MB/s. Five files in parallel times 24 is
-          # 120 connections, comfortably under the edge's ~344 cap.
-          RELAY_SPLITS: "24"
         run: python3 -u worker.py

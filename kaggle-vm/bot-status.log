@@ -4,3 +4,23 @@
 2026/11/30 18:10:27 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/11/30 18:10:27 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/11/30 18:10:27 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/11/30 18:10:28 [Tunnel] Started cloudflared tunnel process (PID: 2455)
+2026/11/30 18:10:28 [SessionPool] Session authenticated: token ...AYs8YA
+2026/11/30 18:10:29 [SessionPool] Session authenticated: token ...sdFASw
+2026/11/30 18:10:30 [SessionPool] Session authenticated: token ...AYs8YA
+2026/11/30 18:10:30 [SessionPool] Session authenticated: token ...sdFASw
+2026/11/30 18:10:31 [SessionPool] Session authenticated: token ...AYs8YA
+2026/11/30 18:10:31 [SessionPool] Session authenticated: token ...sdFASw
+2026/11/30 18:10:31 [Tunnel] Detected quick tunnel endpoint: https://robbie-mentioned-ordinary-enable.trycloudflare.com (verifying DNS & health...)
+2026/11/30 18:10:32 [SessionPool] Session authenticated: token ...o9uj6I
+2026/11/30 18:10:33 [SessionPool] Session authenticated: token ...o9uj6I
+2026/11/30 18:10:34 [SessionPool] Session authenticated: token ...W8ucgY
+2026/11/30 18:10:34 [SessionPool] Session authenticated: token ...o9uj6I
+2026/11/30 18:10:37 [Tunnel] ✅ Active & verified public stream URL: https://robbie-mentioned-ordinary-enable.trycloudflare.com
+2026/11/30 18:10:37 [SessionPool] Session authenticated: token ...jNcARk
+2026/11/30 18:10:40 [SessionPool] Session authenticated: token ...W8ucgY
+2026/11/30 18:10:42 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 18:10:42 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/11/30 18:10:42 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 420: FLOOD_WAIT (1571) - retrying in 26m11s
+2026/11/30 18:10:43 [SessionPool] Session authenticated: token ...jNcARk
+stream url: https://robbie-mentioned-ordinary-enable.trycloudflare.com

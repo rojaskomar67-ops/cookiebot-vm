@@ -1,4 +1,3 @@
-2026/11/30 18:02:02 [HTTPServer] GET /dl/85602a5a830a824a9c04a539 from 70.37.166.81 (Range: bytes=36700146-38447771)
 2026/11/30 18:02:02 [HTTPServer] GET /dl/85602a5a830a824a9c04a539 from 70.37.166.81 (Range: bytes=8738130-10485755)
 2026/11/30 18:02:02 [HTTPServer] GET /dl/85602a5a830a824a9c04a539 from 70.37.166.81 (Range: bytes=1747626-3495251)
 2026/11/30 18:02:02 [HTTPServer] GET /dl/85602a5a830a824a9c04a539 from 70.37.166.81 (Range: bytes=10485756-12233381)
@@ -58,3 +57,4 @@
 2026/11/30 18:02:07 [Relay] telegram 4.8 MB/s, clients 3.1 MB/s, ratio 0.65x
 2026/11/30 18:02:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 18:02:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 18:02:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

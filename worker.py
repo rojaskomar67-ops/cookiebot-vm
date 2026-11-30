@@ -676,12 +676,14 @@ def download(url):
             split_count = 0
     if split_count <= 0:
         # The edge throttles every connection on its own, so the aggregate is
-        # roughly connections x per-connection rate - and past a point the
-        # edge drops connections instead of carrying them. Measured against
-        # the relay behind the quick tunnel: 24 range requests moved 10.4 MB/s,
-        # 48 fell to 6.6 MB/s and 96 to 4.0 MB/s. Five files in parallel at 24
-        # is 120 connections, comfortably under the edge's ~344 cap.
-        split_count = 24 if is_internal else 16
+        # roughly connections x per-connection rate, and past a point the
+        # edge drops connections instead of carrying them. Measured on a
+        # 3.7 GB dump through the quick tunnel: 48 connections moved 34.5 MB/s
+        # and 96 moved 33.9 MB/s, while 24 dropped to 25.6 MB/s and 128 to
+        # 25.8 MB/s. The peak is flat between 48 and 96, so 96 stays the
+        # default; five files in parallel at 96 is 480 connections, over the
+        # edge's ~344 cap, so a batch has to keep files x splits under it.
+        split_count = 96 if is_internal else 16
     engine_name = "aria2c (%d-stream falloc)" % split_count if use_aria else "fast-parallel"
     st("download", 4, engine=engine_name, file=fname, size=fsize)
     t0 = time.time()
@@ -824,7 +826,7 @@ def fast_parallel_dl(url, dest, fname=None, fsize=0, t0=None, progress_cb=None):
         except Exception:
             workers = 0
         if workers <= 0:
-            workers = 24 if is_internal else min(16, max(4, (os.cpu_count() or 4) * 2))
+            workers = 96 if is_internal else min(16, max(4, (os.cpu_count() or 4) * 2))
         # The segment size is independent of the number of connections.
         #
         # One segment per connection (file_size / connections) is the fastest

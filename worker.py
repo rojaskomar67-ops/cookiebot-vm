@@ -666,18 +666,22 @@ def download(url):
     # download: each connection is an independent range request and the edge
     # meters them one by one. RELAY_SPLITS overrides it when a host is
     # tight on sockets or the relay runs out of session slots.
-    try:
-        split_count = int(os.environ.get("RELAY_SPLITS") or "")
-    except Exception:
-        split_count = 0
+    # RELAY_SPLITS only applies to relay links: an external host has its own
+    # connection budget and the override must not change it.
+    split_count = 0
+    if is_internal:
+        try:
+            split_count = int(os.environ.get("RELAY_SPLITS") or "")
+        except Exception:
+            split_count = 0
     if split_count <= 0:
         # The edge throttles every connection on its own, so the aggregate is
-        # roughly connections x per-connection rate. 32 was chosen while the
-        # relay still advertised a 64 KB TCP window and per-connection rate
-        # was tiny; after the host TCP buffers were raised the relay can feed
-        # more streams. 64 stays well below the edge's ~344-connection cap
-        # even with four files downloading at once.
-        split_count = 96 if is_internal else 16
+        # roughly connections x per-connection rate - and past a point the
+        # edge drops connections instead of carrying them. Measured against
+        # the relay behind the quick tunnel: 24 range requests moved 10.4 MB/s,
+        # 48 fell to 6.6 MB/s and 96 to 4.0 MB/s. Five files in parallel at 24
+        # is 120 connections, comfortably under the edge's ~344 cap.
+        split_count = 24 if is_internal else 16
     engine_name = "aria2c (%d-stream falloc)" % split_count if use_aria else "fast-parallel"
     st("download", 4, engine=engine_name, file=fname, size=fsize)
     t0 = time.time()
@@ -816,11 +820,11 @@ def fast_parallel_dl(url, dest, fname=None, fsize=0, t0=None, progress_cb=None):
         # how many connections it will carry at once, so the total (files
         # in parallel x connections per file) has to stay below that.
         try:
-            workers = int(os.environ.get("RELAY_SPLITS") or "")
+            workers = int(os.environ.get("RELAY_SPLITS") or "") if is_internal else 0
         except Exception:
             workers = 0
         if workers <= 0:
-            workers = 96 if is_internal else min(16, max(4, (os.cpu_count() or 4) * 2))
+            workers = 24 if is_internal else min(16, max(4, (os.cpu_count() or 4) * 2))
         # The segment size is independent of the number of connections.
         #
         # One segment per connection (file_size / connections) is the fastest

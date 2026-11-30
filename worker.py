@@ -2363,8 +2363,16 @@ except Exception:
     pass
 
 VPS_PANL = ":8006"
+# The proxmox parser walks the same fallback chain as the Go parser
+# (ParseVPSEntries): an explicit URL, a scheme-less host, a space separated
+# line and finally a split from the right. ULP dumps store the panels
+# scheme-less, so the scheme-less form has to be recognised too.
 VPS_LINE = re.compile(
-    r"(https?://[^\s:]+:\d{1,5}(?:/[^\s:]*)?):([^/:\s]{1,64}):(.{1,80})")
+    r"(https?://[^\s:]+:\d{1,5}(?:/[^\s]*)?):([^/:\s]{1,64}):([^\s]{1,80})")
+VPS_HOST = re.compile(
+    r"^([a-zA-Z0-9.\-]+:\d{1,5})(?:/[^\s]*)?:([^/:\s]{1,64}):([^\s]{1,80})")
+VPS_SPACE = re.compile(
+    r"^(?:panel\s+)?([a-zA-Z0-9.\-]+:\d{1,5})\s+([^\s:/]{1,64})\s+([^\s]{1,80})$")
 VPS_TUNE   = 64          # reachability threads (all vCPUs)
 VPS_CHECKS = 50          # login-check threads
 VPS_RETRY  = 2           # extra attempts for network errors
@@ -2394,16 +2402,38 @@ def scan_targets(path, tag):
 def vps_parse_line(line):
     """Return (url, user, pass) for one proxmox line, or None.
 
-    Same shape as virtl_parse_line, but the proxmox lines carry their own
-    regex: the port is not part of the match, the panel port is checked by
-    the caller."""
-    m = VPS_LINE.search(line)
-    if not m:
+    Mirrors the Go ParseVPSEntries fallback chain so the same dump lines are
+    picked up by both engines: an explicit URL, a space separated line, a
+    scheme-less host and finally a split from the right.
+
+    The scheme-less form is the common one: ULP dumps store the panels as
+    "host:8006:user:pass" with no scheme at all."""
+    line = line.strip()
+    host = user = pwd = ""
+    m = VPS_SPACE.search(line)
+    if m:
+        host, user, pwd = m.group(1), m.group(2), m.group(3)
+    else:
+        m = VPS_LINE.search(line)
+        if m:
+            host, user, pwd = m.group(1), m.group(2), m.group(3)
+        else:
+            m = VPS_HOST.search(line)
+            if m:
+                host, user, pwd = m.group(1), m.group(2), m.group(3)
+            else:
+                # Fallback: split from the right (host:port:user:pass).
+                parts = line.strip().split(":")
+                if len(parts) >= 4:
+                    pwd = parts[-1].strip()
+                    user = parts[-2].strip()
+                    host = ":".join(parts[:-2]).strip()
+    if not host or not user or not pwd:
         return None
-    key = (m.group(1).strip(), m.group(2).strip(), m.group(3).strip())
-    if not key[0] or not key[1]:
-        return None
-    return key
+    host, user, pwd = host.strip(), user.strip(), pwd.strip()
+    if not host.lower().startswith(("http://", "https://")):
+        host = "https://" + host
+    return host, user, pwd
 
 
 def vps_hits(path):
@@ -2516,7 +2546,7 @@ VIRTL_PANL = ":4083"
 # The dump mixes real panel lines with junk, so the regex stays strict on the
 # port and the credential shape, but the host part stays permissive.
 VIRTL_LINE = re.compile(
-    r"(https?://[^\s:]+:\d{1,5}(?:/[^\s:]*)?):([^/:\s]{1,64}):([^\s]{1,80})")
+    r"(https?://[^\s:]+:\d{1,5}(?:/[^\s]*)?):([^/:\s]{1,64}):([^\s]{1,80})")
 VIRTL_HOST = re.compile(
     r"^([a-zA-Z0-9.\-]+:\d{1,5})(?:/[^\s:]*)?:([^/:\s]{1,64}):([^\s]{1,80})")
 VIRTL_SPACE = re.compile(
@@ -2532,22 +2562,20 @@ def virtl_parse_line(line):
 
     Mirrors the Go ParseVPSEntries fallback chain so the same dump lines are
     picked up by both engines."""
-    m = VIRTL_LINE.search(line)
-    if m:
-        host, u, p = m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
-    else:
-        host = u = p = ""
-        for rx in (VIRTL_SPACE, VIRTL_HOST):
-            m2 = rx.search(line)
-            if m2:
-                host, u, p = m2.group(1).strip(), m2.group(2).strip(), m2.group(3).strip()
-                break
-        if not host:
-            parts = line.split(":")
-            if len(parts) >= 4:
-                p = parts[-1].strip()
-                u = parts[-2].strip()
-                host = ":".join(parts[:-2]).strip()
+    line = line.strip()
+    host = u = p = ""
+    for rx in (VIRTL_HOST, VIRTL_SPACE, VIRTL_LINE):
+        m = rx.search(line)
+        if m:
+            host, u, p = m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
+            break
+    if not host:
+        # Fallback: split from the right (host:port:user:pass).
+        parts = line.split(":")
+        if len(parts) >= 4:
+            p = parts[-1].strip()
+            u = parts[-2].strip()
+            host = ":".join(parts[:-2]).strip()
     if not host or not u or not p:
         return None
     if not host.lower().startswith(("http://", "https://")):

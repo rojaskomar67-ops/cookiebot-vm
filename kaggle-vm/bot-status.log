@@ -1,60 +1,6 @@
-2026/11/30 17:07:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:07:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:08:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:08:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:08:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:08:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:09:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:09:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:09:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:09:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:10:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:10:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:10:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:10:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:11:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:11:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:11:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:11:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:12:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:12:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:12:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:12:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:13:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:13:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:13:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:13:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:14:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:14:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:14:23 [HTTPServer] GET /dl/85602a5a830a838e96ed9c43 from 109.94.96.37 (Range: bytes=0-1048575)
-2026/11/30 17:14:24 [Streamer] start msg 283 bytes 0-1048575 on 35 session(s)
-2026/11/30 17:14:25 [Streamer] slow chunk: ...W8ucgY#2 for 1048576 bytes (616 KB/s) offset 0
-2026/11/30 17:14:25 [HTTPServer] served 1.0 MB in 2.6s = 0.4 MB/s (bench.bin)
-2026/11/30 17:14:34 [Relay] telegram 0.1 MB/s, clients 0.1 MB/s, ratio 1.00x
-2026/11/30 17:14:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:15:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:15:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:15:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:15:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:16:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:16:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:16:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:16:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:17:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:17:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:17:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:17:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:18:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:18:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:18:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:18:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:19:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:19:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:19:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:19:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:20:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:20:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:20:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:20:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:21:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 17:21:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 17:21:57 ======================================================
+2026/11/30 17:21:57 ⚡ Sukuna ULP / Logs Master Bot (Go + Stream Engine)
+2026/11/30 17:21:57 ======================================================
+2026/11/30 17:21:57 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
+2026/11/30 17:21:57 [Pool] Starting background warmup for 12 worker bot tokens...
+2026/11/30 17:21:57 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...

@@ -53,3 +53,5 @@
 2026/11/30 17:22:59 [SessionPool] Session authenticated: token ...D8oPyU
 2026/11/30 17:22:59 [Pool] Multi-token startup complete. 35 active sessions in rotation.
 2026/11/30 17:23:12 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 17:23:27 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 17:23:42 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

@@ -1,9 +1,3 @@
-2026/11/30 17:22:44 [SessionPool] Session authenticated: token ...MJD7wI
-2026/11/30 17:22:44 [SessionPool] Session authenticated: token ...QH8yj8
-2026/11/30 17:22:45 [SessionPool] Session authenticated: token ...m-SIvc
-2026/11/30 17:22:46 [SessionPool] Session authenticated: token ...m-SIvc
-2026/11/30 17:22:46 [SessionPool] Session authenticated: token ...D8oPyU
-2026/11/30 17:22:47 [SessionPool] Session authenticated: token ...m-SIvc
 2026/11/30 17:22:53 [SessionPool] Session authenticated: token ...D8oPyU
 2026/11/30 17:22:57 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/11/30 17:22:59 [SessionPool] Session authenticated: token ...D8oPyU
@@ -58,3 +52,9 @@
 2026/11/30 17:26:12 [Relay] telegram 0.3 MB/s, clients 0.1 MB/s, ratio 0.50x
 2026/11/30 17:26:16 [HTTPServer] served 2.5 MB in 48.8s = 0.1 MB/s (bench.bin)
 2026/11/30 17:26:16 [HTTPServer] served 2.5 MB in 49.2s = 0.1 MB/s (bench.bin)
+2026/11/30 17:26:27 [Relay] telegram 0.6 MB/s, clients 0.2 MB/s, ratio 0.31x
+2026/11/30 17:26:29 [Streamer] slow chunk: ...sdFASw#5 for 1048576 bytes (281 KB/s) offset 17825792
+2026/11/30 17:26:37 [HTTPServer] served 2.5 MB in 69.5s = 0.0 MB/s (bench.bin)
+2026/11/30 17:26:37 [HTTPServer] served 2.5 MB in 69.8s = 0.0 MB/s (bench.bin)
+2026/11/30 17:26:40 [HTTPServer] served 2.5 MB in 72.6s = 0.0 MB/s (bench.bin)
+2026/11/30 17:26:42 [Relay] telegram 0.6 MB/s, clients 0.5 MB/s, ratio 0.88x

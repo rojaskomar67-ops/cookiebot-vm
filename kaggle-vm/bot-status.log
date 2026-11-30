@@ -1,60 +1,6 @@
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.7s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.2s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.1s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.8s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.1s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.3s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.7s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.4s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.8s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:19 [HTTPServer] served 4.5 MB in 15.5s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.0s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.8s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.4s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 15.5s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.1s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.2s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.8s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.3s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 15.8s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.4s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 15.7s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.5s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 15.4s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.6s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.2s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:20 [HTTPServer] served 4.5 MB in 16.3s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 17.1s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 17.6s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 17.7s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 17.4s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 17.9s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 17.2s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 18.0s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 17.3s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 18.2s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:21 [HTTPServer] served 4.5 MB in 17.4s = 0.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:22 [HTTPServer] served 4.5 MB in 18.0s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:22 [HTTPServer] served 4.5 MB in 18.1s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:22 [HTTPServer] served 4.5 MB in 18.1s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:22 [HTTPServer] served 4.5 MB in 18.3s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:22 [HTTPServer] served 4.5 MB in 18.5s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:22 [Relay] telegram 34.6 MB/s, clients 29.3 MB/s, ratio 0.85x
-2026/11/30 18:07:23 [HTTPServer] served 4.5 MB in 18.7s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:23 [HTTPServer] served 4.5 MB in 18.8s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:23 [HTTPServer] served 4.5 MB in 19.3s = 0.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:07:37 [Relay] telegram 0.2 MB/s, clients 0.8 MB/s, ratio 4.01x
-2026/11/30 18:07:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:08:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:08:18 [HTTPServer] HEAD /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: )
-2026/11/30 18:08:19 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=0-99)
-2026/11/30 18:08:19 [Streamer] start msg 280 bytes 0-99 on 36 session(s)
-2026/11/30 18:08:19 [Streamer] slow chunk: ...W8ucgY#1 for 1048576 bytes (1768 KB/s) offset 0
-2026/11/30 18:08:19 [HTTPServer] served 0.0 MB in 0.6s = 0.0 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
-2026/11/30 18:08:22 [Relay] telegram 0.1 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:08:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:08:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:09:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:09:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:09:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:09:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 18:10:27 ======================================================
+2026/11/30 18:10:27 ⚡ Sukuna ULP / Logs Master Bot (Go + Stream Engine)
+2026/11/30 18:10:27 ======================================================
+2026/11/30 18:10:27 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
+2026/11/30 18:10:27 [Pool] Starting background warmup for 12 worker bot tokens...
+2026/11/30 18:10:27 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...

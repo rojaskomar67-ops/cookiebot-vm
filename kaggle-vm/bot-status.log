@@ -1,60 +1,60 @@
-2026/11/30 16:53:42 [HTTPServer] served 0.4 MB in 3.3s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:42 [HTTPServer] served 0.4 MB in 3.4s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:42 [HTTPServer] served 0.4 MB in 3.7s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:42 [HTTPServer] served 0.4 MB in 3.7s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:42 [HTTPServer] served 0.4 MB in 3.7s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:42 [HTTPServer] served 0.4 MB in 3.7s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:42 [HTTPServer] served 0.4 MB in 3.9s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:42 [HTTPServer] served 0.4 MB in 3.9s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.1s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.1s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.1s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.3s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.3s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.3s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.8s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:43 [HTTPServer] served 0.4 MB in 4.8s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.0s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.0s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.1s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.2s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.2s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.6s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.7s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.7s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.8s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:44 [HTTPServer] served 0.4 MB in 5.8s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:45 [HTTPServer] served 0.4 MB in 6.1s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:45 [HTTPServer] served 0.4 MB in 6.2s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:45 [HTTPServer] served 0.4 MB in 6.3s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:45 [HTTPServer] served 0.4 MB in 6.3s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:45 [HTTPServer] served 0.4 MB in 6.4s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:45 [HTTPServer] served 0.4 MB in 6.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:45 [HTTPServer] served 0.4 MB in 6.6s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:45 [HTTPServer] served 0.4 MB in 6.6s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 6.8s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [Streamer] slow chunk: ...W8ucgY#2 for 1048576 bytes (1807 KB/s) offset 10485760
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 6.9s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 6.9s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 6.9s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 7.1s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 7.3s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 7.3s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 7.5s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 7.4s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:46 [HTTPServer] served 0.4 MB in 7.6s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:47 [HTTPServer] served 0.4 MB in 7.8s = 0.1 MB/s (bench.bin)
-2026/11/30 16:53:49 [Relay] telegram 10.6 MB/s, clients 3.8 MB/s, ratio 0.36x
-2026/11/30 16:54:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 16:54:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 16:54:34 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 16:54:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 16:55:04 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 16:55:19 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=27525120-28835839)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=20971520-22282239)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=30146560-31457279)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=28835840-30146559)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=11796480-13107199)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=23592960-24903679)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=40632320-41943039)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=1310720-2621439)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=32768000-34078719)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=2621440-3932159)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=9175040-10485759)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=7864320-9175039)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=34078720-35389439)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=31457280-32767999)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=3932160-5242879)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=39321600-40632319)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=26214400-27525119)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=14417920-15728639)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=18350080-19660799)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=19660800-20971519)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=24903680-26214399)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=10485760-11796479)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=5242880-6553599)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=13107200-14417919)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=0-1310719)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=36700160-38010879)
+2026/11/30 16:55:43 [HTTPServer] GET /dl/85602a5a830b8387fbc0f5d8 from 109.94.96.37 (Range: bytes=22282240-23592959)
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:44 [HTTPServer] document resolve failed for msg 282: document location not found for msg 282 in channel -1004339732111
+2026/11/30 16:55:49 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

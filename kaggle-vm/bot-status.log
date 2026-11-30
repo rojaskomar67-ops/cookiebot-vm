@@ -1,9 +1,3 @@
-2026/11/30 17:29:57 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=18350073-19223885)
-2026/11/30 17:29:57 [Streamer] start msg 283 bytes 28835829-29709641 on 35 session(s)
-2026/11/30 17:29:57 [Streamer] start msg 283 bytes 3495252-4369064 on 35 session(s)
-2026/11/30 17:29:57 [Streamer] start msg 283 bytes 40195398-41069210 on 35 session(s)
-2026/11/30 17:29:57 [Streamer] start msg 283 bytes 8738130-9611942 on 35 session(s)
-2026/11/30 17:29:57 [Streamer] start msg 283 bytes 41069211-41943039 on 35 session(s)
 2026/11/30 17:29:57 [Streamer] start msg 283 bytes 30583455-31457267 on 35 session(s)
 2026/11/30 17:29:57 [Streamer] start msg 283 bytes 20097699-20971511 on 35 session(s)
 2026/11/30 17:29:57 [Streamer] start msg 283 bytes 21845325-22719137 on 35 session(s)
@@ -58,3 +52,9 @@
 2026/11/30 17:31:13 [HTTPServer] served 0.8 MB in 76.2s = 0.0 MB/s (bench.bin)
 2026/11/30 17:31:13 [HTTPServer] served 0.8 MB in 76.2s = 0.0 MB/s (bench.bin)
 2026/11/30 17:31:27 [Relay] telegram 0.6 MB/s, clients 0.2 MB/s, ratio 0.29x
+2026/11/30 17:31:31 [Streamer] slow chunk: ...W8ucgY#2 for 1048576 bytes (331 KB/s) offset 38797312
+2026/11/30 17:31:31 [HTTPServer] served 0.8 MB in 94.4s = 0.0 MB/s (bench.bin)
+2026/11/30 17:31:33 [HTTPServer] served 0.8 MB in 96.6s = 0.0 MB/s (bench.bin)
+2026/11/30 17:31:34 [HTTPServer] served 0.8 MB in 97.5s = 0.0 MB/s (bench.bin)
+2026/11/30 17:31:42 [Relay] telegram 0.4 MB/s, clients 0.2 MB/s, ratio 0.36x
+2026/11/30 17:31:49 [Streamer] slow chunk: ...W8ucgY#2 for 1048576 bytes (330 KB/s) offset 18874368

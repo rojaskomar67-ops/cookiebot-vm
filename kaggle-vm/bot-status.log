@@ -1,9 +1,3 @@
-2026/11/30 17:32:24 [Streamer] start msg 283 bytes 16602428-17039333 on 35 session(s)
-2026/11/30 17:32:24 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=21845300-22282205)
-2026/11/30 17:32:24 [Streamer] start msg 283 bytes 41506070-41943039 on 35 session(s)
-2026/11/30 17:32:24 [Streamer] start msg 283 bytes 16165522-16602427 on 35 session(s)
-2026/11/30 17:32:24 [Streamer] start msg 283 bytes 18350052-18786957 on 35 session(s)
-2026/11/30 17:32:24 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=27088172-27525077)
 2026/11/30 17:32:24 [Streamer] start msg 283 bytes 20097676-20534581 on 35 session(s)
 2026/11/30 17:32:24 [Streamer] start msg 283 bytes 29272702-29709607 on 35 session(s)
 2026/11/30 17:32:24 [Streamer] start msg 283 bytes 10048838-10485743 on 35 session(s)
@@ -58,3 +52,9 @@
 2026/11/30 17:34:16 [Streamer] slow chunk: ...W8ucgY#2 for 1048576 bytes (330 KB/s) offset 35651584
 2026/11/30 17:34:16 [HTTPServer] served 0.4 MB in 112.2s = 0.0 MB/s (bench.bin)
 2026/11/30 17:34:19 [HTTPServer] served 0.4 MB in 115.3s = 0.0 MB/s (bench.bin)
+2026/11/30 17:34:27 [Relay] telegram 0.3 MB/s, clients 0.1 MB/s, ratio 0.23x
+2026/11/30 17:34:27 [Streamer] File reference expired for msg 283. Refreshing using bot...
+2026/11/30 17:34:34 [Streamer] slow chunk: ...W8ucgY#2 for 1048576 bytes (328 KB/s) offset 9437184
+2026/11/30 17:34:34 [HTTPServer] served 0.4 MB in 130.3s = 0.0 MB/s (bench.bin)
+2026/11/30 17:34:37 [HTTPServer] served 0.4 MB in 133.4s = 0.0 MB/s (bench.bin)
+2026/11/30 17:34:42 [Relay] telegram 0.1 MB/s, clients 0.0 MB/s, ratio 0.25x

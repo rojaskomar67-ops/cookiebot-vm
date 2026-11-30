@@ -4,3 +4,30 @@
 2026/11/30 19:39:53 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/11/30 19:39:53 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/11/30 19:39:53 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/11/30 19:39:54 [Tunnel] Started cloudflared tunnel process (PID: 2309)
+2026/11/30 19:39:55 [SessionPool] Session authenticated: token ...AYs8YA
+2026/11/30 19:39:55 [SessionPool] Session authenticated: token ...sdFASw
+2026/11/30 19:39:56 [SessionPool] Session authenticated: token ...sdFASw
+2026/11/30 19:39:56 [SessionPool] Session authenticated: token ...AYs8YA
+2026/11/30 19:39:57 [SessionPool] Session authenticated: token ...sdFASw
+2026/11/30 19:39:57 [SessionPool] Session authenticated: token ...AYs8YA
+2026/11/30 19:39:57 [Tunnel] Detected quick tunnel endpoint: https://suites-forests-specialists-axis.trycloudflare.com (verifying DNS & health...)
+2026/11/30 19:39:58 [SessionPool] Session authenticated: token ...o9uj6I
+2026/11/30 19:39:59 [SessionPool] Session authenticated: token ...o9uj6I
+2026/11/30 19:40:00 [SessionPool] Session authenticated: token ...o9uj6I
+2026/11/30 19:40:01 [SessionPool] Session authenticated: token ...W8ucgY
+2026/11/30 19:40:01 [Tunnel] ✅ Active & verified public stream URL: https://suites-forests-specialists-axis.trycloudflare.com
+2026/11/30 19:40:01 [Main] Cloudflare tunnel ready: https://suites-forests-specialists-axis.trycloudflare.com
+2026/11/30 19:40:03 [SessionPool] Session authenticated: token ...jNcARk
+2026/11/30 19:40:06 [SessionPool] Session authenticated: token ...W8ucgY
+2026/11/30 19:40:07 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/11/30 19:40:08 [Bot] Logged in as @Ksksksksk99999_bog_bot (ID: 9150856193)
+2026/11/30 19:40:08 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/11/30 19:40:09 [BotManager] Resolved AccessHash for channel 4339732111: 207857092595055810 (via ChannelsGetChannels)
+2026/11/30 19:40:09 [SessionPool] Session authenticated: token ...jNcARk
+2026/11/30 19:40:09 [Runner] GitHub authenticated as rojaskomar67-ops (repo: rojaskomar67-ops/cookiebot-vm)
+2026/11/30 19:40:12 [Runner] Workflow and worker.py deployed to rojaskomar67-ops/cookiebot-vm
+2026/11/30 19:40:12 [SessionPool] Session authenticated: token ...W8ucgY
+2026/11/30 19:40:13 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/11/30 19:40:15 [SessionPool] Session authenticated: token ...jNcARk
+stream url: https://suites-forests-specialists-axis.trycloudflare.com

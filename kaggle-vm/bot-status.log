@@ -1,12 +1,3 @@
-2026/11/30 17:27:42 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=31457268-33204893)
-2026/11/30 17:27:42 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=19223886-20971511)
-2026/11/30 17:27:42 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=10485756-12233381)
-2026/11/30 17:27:42 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=12233382-13981007)
-2026/11/30 17:27:42 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=24466764-26214389)
-2026/11/30 17:27:43 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=34952520-36700145)
-2026/11/30 17:27:43 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=22719138-24466763)
-2026/11/30 17:27:43 [HTTPServer] GET /dl/85602a5a830a83a6afc4bcf8 from 109.94.96.37 (Range: bytes=26214390-27962015)
-2026/11/30 17:27:43 [Streamer] start msg 283 bytes 6990504-8738129 on 35 session(s)
 2026/11/30 17:27:43 [Streamer] start msg 283 bytes 38447772-40195397 on 35 session(s)
 2026/11/30 17:27:43 [Streamer] start msg 283 bytes 17476260-19223885 on 35 session(s)
 2026/11/30 17:27:43 [Streamer] start msg 283 bytes 29709642-31457267 on 35 session(s)
@@ -58,3 +49,12 @@
 2026/11/30 17:29:07 [HTTPServer] served 1.7 MB in 84.2s = 0.0 MB/s (bench.bin)
 2026/11/30 17:29:10 [HTTPServer] served 1.7 MB in 87.4s = 0.0 MB/s (bench.bin)
 2026/11/30 17:29:12 [Relay] telegram 0.6 MB/s, clients 0.3 MB/s, ratio 0.58x
+2026/11/30 17:29:20 [Streamer] slow chunk: ...sdFASw#5 for 1048576 bytes (249 KB/s) offset 26214400
+2026/11/30 17:29:20 [HTTPServer] served 1.7 MB in 96.8s = 0.0 MB/s (bench.bin)
+2026/11/30 17:29:23 [HTTPServer] served 1.7 MB in 100.3s = 0.0 MB/s (bench.bin)
+2026/11/30 17:29:27 [HTTPServer] served 1.7 MB in 104.1s = 0.0 MB/s (bench.bin)
+2026/11/30 17:29:27 [Relay] telegram 0.4 MB/s, clients 0.3 MB/s, ratio 0.61x
+2026/11/30 17:29:29 [HTTPServer] served 1.7 MB in 106.4s = 0.0 MB/s (bench.bin)
+2026/11/30 17:29:30 [HTTPServer] served 1.7 MB in 107.4s = 0.0 MB/s (bench.bin)
+2026/11/30 17:29:36 [Streamer] slow chunk: ...sdFASw#5 for 1048576 bytes (280 KB/s) offset 20971520
+2026/11/30 17:29:36 [HTTPServer] served 1.7 MB in 113.0s = 0.0 MB/s (bench.bin)

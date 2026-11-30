@@ -1,29 +1,3 @@
-2026/11/30 18:02:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:02:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:02:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:03:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:03:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:03:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:03:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:04:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:04:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:04:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=250000000-274999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=425000000-449999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=450000000-474999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=375000000-399999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=50000000-74999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=350000000-374999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=500000000-524999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=475000000-499999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=25000000-49999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=575000000-599999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=200000000-224999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=525000000-549999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=0-24999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=125000000-149999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=100000000-124999999)
-2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=275000000-299999999)
 2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=400000000-424999999)
 2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=550000000-574999999)
 2026/11/30 18:04:40 [HTTPServer] GET /dl/85602a5a8309824f4f718677 from 109.94.96.37 (Range: bytes=225000000-249999999)
@@ -58,3 +32,29 @@
 2026/11/30 18:04:41 [Streamer] start msg 280 bytes 75000000-99999999 on 36 session(s)
 2026/11/30 18:04:44 [Streamer] slow chunk: ...W8ucgY#15 for 1048576 bytes (283 KB/s) offset 476053504
 2026/11/30 18:04:52 [Relay] telegram 21.7 MB/s, clients 18.6 MB/s, ratio 0.86x
+2026/11/30 18:04:57 [HTTPServer] served 23.8 MB in 17.2s = 1.4 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:58 [HTTPServer] served 23.8 MB in 17.7s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:58 [HTTPServer] served 23.8 MB in 18.2s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:58 [HTTPServer] served 23.8 MB in 18.1s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 18.2s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 18.3s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 18.8s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 18.9s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [Streamer] slow chunk: ...3wzBLY#19 for 1048576 bytes (1568 KB/s) offset 443547648
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 19.1s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 18.8s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 18.8s = 1.3 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 19.3s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:04:59 [HTTPServer] served 23.8 MB in 19.2s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.2s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.5s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.5s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.4s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.3s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.9s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.9s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 20.0s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.6s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 19.9s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:00 [HTTPServer] served 23.8 MB in 20.2s = 1.2 MB/s (DUMP ULP 29.11.2026 Base34 1.txt)
+2026/11/30 18:05:07 [Relay] telegram 20.0 MB/s, clients 21.4 MB/s, ratio 1.07x

@@ -4,3 +4,23 @@
 2026/12/01 02:12:26 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/01 02:12:26 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/01 02:12:26 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/12/01 02:12:26 [Tunnel] Started cloudflared tunnel process (PID: 2434)
+2026/12/01 02:12:27 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/01 02:12:28 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/01 02:12:30 [Tunnel] Detected quick tunnel endpoint: https://listing-picture-sen-seas.trycloudflare.com (verifying DNS & health...)
+2026/12/01 02:12:30 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/01 02:12:32 [SessionPool] Session authenticated: token ...xIPEH4
+2026/12/01 02:12:34 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/01 02:12:36 [SessionPool] Session authenticated: token ...D8oPyU
+2026/12/01 02:12:38 [SessionPool] Session authenticated: token ...xIPEH4
+2026/12/01 02:12:40 [Bot] Logged in as @Ksksksksk99999_bog_bot (ID: 9150856193)
+2026/12/01 02:12:40 [BotManager] Resolved AccessHash for channel 4339732111: 207857092595055810 (via ChannelsGetChannels)
+2026/12/01 02:12:41 [Runner] GitHub authenticated as rojaskomar67-ops (repo: rojaskomar67-ops/cookiebot-vm)
+2026/12/01 02:12:41 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/01 02:12:41 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/01 02:12:44 [Runner] Workflow and worker.py deployed to rojaskomar67-ops/cookiebot-vm
+2026/12/01 02:12:44 [SessionPool] Session authenticated: token ...D8oPyU
+2026/12/01 02:12:44 [SessionPool] Session authenticated: token ...xIPEH4
+2026/12/01 02:12:46 [SessionPool] Session authenticated: token ...MJD7wI
+2026/12/01 02:12:47 [SessionPool] Session authenticated: token ...MJD7wI
+stream url: https://listing-picture-sen-seas.trycloudflare.com

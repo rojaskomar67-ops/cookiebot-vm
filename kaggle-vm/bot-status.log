@@ -4,3 +4,27 @@
 2026/12/01 02:40:12 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/01 02:40:12 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/01 02:40:12 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/12/01 02:40:13 [Tunnel] Started cloudflared tunnel process (PID: 2532)
+2026/12/01 02:40:13 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/01 02:40:13 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/01 02:40:15 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/01 02:40:15 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/01 02:40:16 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/01 02:40:16 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/01 02:40:17 [Tunnel] Detected quick tunnel endpoint: https://another-liverpool-mortgage-thats.trycloudflare.com (verifying DNS & health...)
+2026/12/01 02:40:18 [SessionPool] Session authenticated: token ...W8ucgY
+2026/12/01 02:40:18 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/01 02:40:18 [Tunnel] ✅ Active & verified public stream URL: https://another-liverpool-mortgage-thats.trycloudflare.com
+2026/12/01 02:40:18 [Main] Cloudflare tunnel ready: https://another-liverpool-mortgage-thats.trycloudflare.com
+2026/12/01 02:40:19 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/01 02:40:20 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/01 02:40:21 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/01 02:40:24 [Bot] Logged in as @Ksksksksk99999_bog_bot (ID: 9150856193)
+2026/12/01 02:40:24 [BotManager] Resolved AccessHash for channel 4339732111: 207857092595055810 (via ChannelsGetChannels)
+2026/12/01 02:40:25 [Runner] GitHub authenticated as rojaskomar67-ops (repo: rojaskomar67-ops/cookiebot-vm)
+2026/12/01 02:40:26 [SessionPool] Session authenticated: token ...W8ucgY
+2026/12/01 02:40:26 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/01 02:40:27 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/01 02:40:28 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/01 02:40:33 [SessionPool] Session authenticated: token ...l2Zg2o
+stream url: https://another-liverpool-mortgage-thats.trycloudflare.com

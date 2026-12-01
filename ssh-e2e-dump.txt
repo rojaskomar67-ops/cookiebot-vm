@@ -1,8 +1,0 @@
-203.0.113.10:22:root:demo-pass-22
-203.0.113.11:2222:debian:demo-pass-2222
-203.0.113.12:22:ubuntu:demo-pass-b
-203.0.113.13:2200:root:not-an-ssh-port
-panel.example.com:8006:user:pass
-203.0.113.10:22:root:demo-pass-22
-ssh://203.0.113.14:22:admin:demo-pass-c
-203.0.113.15:4083:virtluser:virtlpass

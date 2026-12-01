@@ -46,4 +46,9 @@
 2026/12/01 02:13:05 [SessionPool] Session authenticated: token ...W8ucgY
 2026/12/01 02:13:06 [SessionPool] Session authenticated: token ...jNcARk
 2026/12/01 02:13:08 [SessionPool] Session authenticated: token ...l2Zg2o
-stream url: https://listing-picture-sen-seas.trycloudflare.com
+2026/12/01 02:13:11 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/01 02:13:11 [SessionPool] Session authenticated: token ...W8ucgY
+2026/12/01 02:13:13 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/01 02:13:13 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/01 02:13:13 [Pool] Multi-token startup complete. 36 active sessions in rotation.
+2026/12/01 02:13:26 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

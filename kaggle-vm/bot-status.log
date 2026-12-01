@@ -1,4 +1,3 @@
-2026/12/01 00:58:14 [HTTPServer] served 5.8 MB in 31.1s = 0.2 MB/s (FREE-OCTOPUS-ULP-48.txt)
 2026/12/01 00:58:15 [HTTPServer] served 5.8 MB in 31.7s = 0.2 MB/s (FREE-OCTOPUS-ULP-48.txt)
 2026/12/01 00:58:15 [HTTPServer] served 5.8 MB in 30.9s = 0.2 MB/s (FREE-OCTOPUS-ULP-48.txt)
 2026/12/01 00:58:15 [HTTPServer] served 5.8 MB in 31.5s = 0.2 MB/s (FREE-OCTOPUS-ULP-48.txt)
@@ -58,3 +57,4 @@
 2026/12/01 01:10:38 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/01 01:10:53 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/01 01:11:08 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/01 01:11:23 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

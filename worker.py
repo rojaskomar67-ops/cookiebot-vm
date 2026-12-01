@@ -266,11 +266,13 @@ def stage_panel(p: dict) -> str:
 def live_text(job) -> str:
     p = job.get("prog") or {}
     kind = p.get("kind") or ""
-    vps_kind = kind.startswith("vps")
+    vps_kind = kind.startswith("vps") or kind.startswith("ssh")
     wall = fmt_time(time.time() - job["t0"])
     jid = job["id"]
     if kind == "batch":
         head = gold_header('BATCH ENGINE', 'Batch · %s' % (p.get("mode") or "-"))
+    elif kind.startswith("ssh"):
+        head = gold_header('SSH EXTRACT', 'Live Console')
     elif vps_kind:
         head = gold_header('VPS SCAN', 'Live Console')
     else:
@@ -2260,7 +2262,7 @@ def finish(task, stage, **extra):
         if CHAT:
             try:
                 tot_elapsed = ft(time.time() - (PB[2] or time.time()))
-                is_vps = task.get("kind") in ("vps_promox", "vps_check", "vps_all")
+                is_vps = task.get("kind") in ("vps_promox", "vps_check", "vps_all", "ssh_extract")
                 is_batch = task.get("kind") == "batch"
                 if is_batch:
                     mode = task.get("mode") or "-"
@@ -2286,10 +2288,13 @@ def finish(task, stage, **extra):
                         f"⏱ <b>Elapsed:</b> <code>{tot_elapsed}</code>",
                     ])
                 elif is_vps:
+                    status = "VPS scan completed"
+                    if task.get("kind") == "ssh_extract":
+                        status = "SSH extraction completed"
                     lines = [
                         "✦ <b>Task Complete ✅</b>",
                         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-                        "📦 <b>Status:</b> VPS scan completed",
+                        f"📦 <b>Status:</b> {status}",
                         f"🔎 <b>Total:</b> <code>{extra.get('total', 0)}</code>",
                         f"🌐 <b>Reachable:</b> <code>{extra.get('reach', extra.get('valid', 0))}</code>",
                         f"⏱ <b>Elapsed:</b> <code>{tot_elapsed}</code>",
@@ -2594,14 +2599,19 @@ def virtl_hits(path):
 
 
 def vps_all_hits(path):
-    """Both panel kinds out of one dump, in a single streamed pass.
+    """Both panel kinds and the SSH targets out of one dump, in a single
+    streamed pass.
 
-    /vps_all scans for Proxmox and Virtualizer panels at the same time, so the
-    dump is read once instead of twice and the archive is unpacked once."""
+    /vps_all scans for Proxmox and Virtualizer panels and for the SSH targets
+    at the same time, so the dump is read once instead of three times and the
+    archive is unpacked once."""
     files = scan_targets(path, "vpsallun")
-    seen_p, seen_v = set(), set()
-    proxmox, virtl = [], []
+    seen_p, seen_v, seen_s = set(), set(), set()
+    proxmox, virtl, ssh = [], [], []
     anchor_p, anchor_v = VPS_PANL.encode(), VIRTL_PANL.encode()
+    # The SSH ports are followed by a colon in a credential line, so the
+    # anchor carries it: ":22" alone would also match ":2200".
+    anchor_s = (b":22:", b":2222:")
     for fp in files:
         try:
             fh = open(fp, "rb")
@@ -2613,8 +2623,9 @@ def vps_all_hits(path):
                 n += 1
                 if n % 5_000_000 == 0:
                     tick("scan", 96, msg="filtering the panel lines (streamed)…",
-                         scanned=n, found=len(proxmox) + len(virtl))
-                if anchor_p in raw or anchor_v in raw:
+                         scanned=n, found=len(proxmox) + len(virtl) + len(ssh))
+                if (anchor_p in raw or anchor_v in raw
+                        or anchor_s[0] in raw or anchor_s[1] in raw):
                     line = raw.decode("utf-8", "ignore")
                     if anchor_p in raw:
                         got = vps_parse_line(line)
@@ -2626,7 +2637,12 @@ def vps_all_hits(path):
                         if got and got not in seen_v:
                             seen_v.add(got)
                             virtl.append(got)
-    return proxmox, virtl
+                    if anchor_s[0] in raw or anchor_s[1] in raw:
+                        got = ssh_parse_line(line)
+                        if got and got not in seen_s:
+                            seen_s.add(got)
+                            ssh.append(got)
+    return proxmox, virtl, ssh
 
 
 def virtl_base_url(url):
@@ -2829,6 +2845,107 @@ def virtl_count_vps(sess, base_url):
         return 0
 
 
+# ── SSH (/ssh_extract, /ssh_verify): the credential lines of an SSH host ───
+
+# The ports an SSH credential line may point at. The extraction and the
+# verification share this list, so what /ssh_extract finds is exactly what
+# the checker checks.
+SSH_PORTS = ("22", "2222")
+
+
+def ssh_parse_line(line):
+    """Return (host, port, user, pass) for one SSH line, or None.
+
+    A line is "host:port:user:pass". The port must be one of SSH_PORTS, so a
+    panel line or a proxy line never sneaks into the SSH results. An optional
+    ssh:// prefix is accepted and dropped, and an IPv6 host may be bracketed.
+
+    Mirrors the Go ParseSSHEntries so both engines read the same lines out of
+    the same dump. The split is capped at three so a password that contains a
+    colon survives intact."""
+    line = (line or "").strip()
+    if not line or line.startswith("#"):
+        return None
+    if line[:6].lower() == "ssh://":
+        line = line[6:]
+
+    if line.startswith("["):
+        end = line.find("]")
+        if end < 0:
+            return None
+        host = line[1:end]
+        rest = line[end + 1:]
+        if not rest.startswith(":"):
+            return None
+        parts = rest[1:].split(":", 2)
+        if len(parts) != 3:
+            return None
+        port, user, passwd = parts
+    else:
+        parts = line.split(":", 3)
+        if len(parts) != 4:
+            return None
+        host, port, user, passwd = parts
+
+    host, port = host.strip(), port.strip()
+    user, passwd = user.strip(), passwd.strip()
+    if not host or not user or not passwd:
+        return None
+    if any(c.isspace() for c in host):
+        return None
+    if port not in SSH_PORTS:
+        return None
+    return host, port, user, passwd
+
+
+def ssh_hits(path):
+    """Every SSH credential line of a file, read in one streamed pass.
+
+    The file is read line by line, so a multi gigabyte dump costs a few MB of
+    RAM. Zip archives are unpacked and every inner file is read the same
+    way."""
+    return _ssh_hits(scan_targets(path, "sshun"))
+
+
+def _ssh_hits(files):
+    seen, hits = set(), []
+    for fp in files:
+        try:
+            fh = open(fp, "rb")
+        except Exception:
+            continue
+        with fh:
+            n = 0
+            for raw in fh:
+                n += 1
+                if n % 5_000_000 == 0:
+                    tick("scan", 96, msg="filtering the ssh lines (streamed)…",
+                         scanned=n, found=len(hits))
+                got = ssh_parse_line(raw.decode("utf-8", "ignore"))
+                if not got:
+                    continue
+                if got in seen:
+                    continue
+                seen.add(got)
+                hits.append(got)
+    return hits
+
+
+def write_ssh_list(path, entries, title="SSH — EXTRACTED TARGETS"):
+    """Write an extracted SSH list: one host:port:user:pass per line.
+
+    The shape is the one the checker reads, so the list can be fed straight
+    back into /ssh_verify."""
+    with open(path, "w", encoding="utf-8", errors="ignore") as fh:
+        fh.write("=== %s ===\n" % title)
+        fh.write("Count : %d\n" % len(entries))
+        fh.write("Ports : %s\n" % ", ".join(SSH_PORTS))
+        fh.write("Date  : %s\n\n" % time.strftime("%Y-%m-%d %H:%M:%S"))
+        for e in entries:
+            fh.write("%s:%s:%s:%s\n" % (e[0], e[1], e[2], e[3]))
+    return path
+
+
 def write_working(path, entries, kind):
     """Write the working credentials as a separate txt.
 
@@ -2861,19 +2978,27 @@ def write_vps_all_working(proxmox, virtl):
 
 def write_vps_all_report(path, title, p_total, p_ok, p_inval, p_dead,
                           v_total, v_ok, v_inval, v_dead, extra_lines=(),
-                          src_of=None):
+                          src_of=None, ssh=(), ssh_of=None):
     """Write the combined report: one section per panel kind.
 
     The two kinds stay in separate sections, so the result of one scan can
     never be mistaken for the other and neither can overwrite the other.
 
     src_of maps a working entry to the file it came from. It is set for a
-    batch, where the same panel can appear in more than one file."""
+    batch, where the same panel can appear in more than one file.
+
+    ssh holds the extracted SSH targets. They are listed in their own
+    section: they were only extracted, never verified, so they must not look
+    like a working result."""
     def _entry(e, note, ok=False):
         label = ("  [%s]" % src_of(e)) if src_of else ""
         if ok:
             return "%s:%s:%s%s\n" % (e[0], e[1], e[2], label)
         return "%s:%s:%s  (%s)%s\n" % (e[0], e[1], e[2], note, label)
+
+    def _ssh_entry(e):
+        label = ("  [%s]" % ssh_of(e)) if ssh_of else ""
+        return "%s:%s:%s:%s%s\n" % (e[0], e[1], e[2], e[3], label)
 
     with open(path, "w", encoding="utf-8", errors="ignore") as fh:
         fh.write("=== VPS ALL — %s ===\n" % title)
@@ -2887,22 +3012,26 @@ def write_vps_all_report(path, title, p_total, p_ok, p_inval, p_dead,
                  "Virtualizer reachable : %d\n"
                  "Virtualizer not virtl : %d\n"
                  "Virtualizer dead      : %d\n"
+                 "SSH extracted         : %d\n"
                  "Date                  : %s\n\n"
                  "=== PROXMOX REACHABLE ===\n%s\n"
                  "=== PROXMOX NOT PROXMOX ===\n%s\n"
                  "=== PROXMOX DEAD / UNREACHABLE ===\n%s\n\n"
                  "=== VIRTUALIZER REACHABLE ===\n%s\n"
                  "=== VIRTUALIZER NOT VIRTUALIZER ===\n%s\n"
-                 "=== VIRTUALIZER DEAD / UNREACHABLE ===\n%s\n" % (
+                 "=== VIRTUALIZER DEAD / UNREACHABLE ===\n%s\n\n"
+                 "=== SSH TARGETS (port 22 / 2222) ===\n%s\n" % (
                      p_total, len(p_ok), len(p_inval), len(p_dead),
                      v_total, len(v_ok), len(v_inval), len(v_dead),
+                     len(ssh),
                      time.strftime("%Y-%m-%d %H:%M:%S"),
                      "".join(_entry(e, n, ok=True) for (e, n) in p_ok),
                      "".join(_entry(e, n) for (e, n) in p_inval),
                      "".join(_entry(e, n) for (e, n) in p_dead),
                      "".join(_entry(e, n, ok=True) for (e, n) in v_ok),
                      "".join(_entry(e, n) for (e, n) in v_inval),
-                     "".join(_entry(e, n) for (e, n) in v_dead)))
+                     "".join(_entry(e, n) for (e, n) in v_dead),
+                     "".join(_ssh_entry(e) for e in ssh)))
     return path
 
 
@@ -3114,8 +3243,8 @@ def process_vps(task):
         else:
             finish(task, "error", err="no source — send an ulp link or a file"); return
         st("scan", 96, msg="filtering the panel lines (streamed)…", file=Path(path).name)
-        proxmox_hits, virtl_hits = vps_all_hits(path)
-        if not proxmox_hits and not virtl_hits:
+        proxmox_hits, virtl_hits, ssh_entries = vps_all_hits(path)
+        if not proxmox_hits and not virtl_hits and not ssh_entries:
             finish(task, "error", err="no panel url:user:pass lines in the source")
             return
 
@@ -3151,7 +3280,8 @@ def process_vps(task):
         rf = OUT / "vps_all_results.txt"
         write_vps_all_report(str(rf), "SUMMARY",
                               len(proxmox_hits), p_ok, p_inval, p_dead,
-                              len(virtl_hits), v_ok, v_inval, v_dead)
+                              len(virtl_hits), v_ok, v_inval, v_dead,
+                              ssh=ssh_entries)
         st("vps_pack", 99, total=total, ok=len(p_ok) + len(v_ok))
         sent = upload(str(rf),
                       "🖥🧪 VPS ALL — Proxmox %s/%s · Virtualizer %s/%s reachable"
@@ -3160,9 +3290,56 @@ def process_vps(task):
                                        [e for (e, _n) in v_ok])
         sent2 = upload(pw, "✅ VPS ALL — %s working Proxmox panels" % len(p_ok)) if pw else 0
         sent3 = upload(vw, "✅ VPS ALL — %s working Virtualizer panels" % len(v_ok)) if vw else 0
+        # The SSH targets are only extracted, never verified, so they go into
+        # their own file: they must not look like a working result.
+        sf = write_ssh_list(str(OUT / "vps_all_ssh.txt"), ssh_entries,
+                             "VPS ALL — SSH TARGETS")
+        sent4 = upload(sf, "📋 VPS ALL — %s SSH targets (port 22 / 2222)" % len(ssh_entries)) if ssh_entries else 0
         finish(task, "done", total=total, reach=len(p_ok) + len(v_ok),
                invalid=len(p_inval) + len(v_inval), unreach=len(p_dead) + len(v_dead),
-               sent=1 if sent else 0, working=len(p_ok) + len(v_ok))
+               sent=1 if sent else 0, working=len(p_ok) + len(v_ok),
+               ssh=len(ssh_entries))
+        return
+
+    if kind == "ssh_extract":
+        # The extraction runs over a dump, so it belongs on the runner: a real
+        # dump is several gigabytes and is streamed there instead of being
+        # pulled into the bot process.
+        if task.get("url"):
+            arc = download(task["url"])
+            if arc is None:
+                finish(task, "error", err=_state.get("err") or "download failed")
+                return
+            path = str(arc)
+        elif task.get("file_id"):
+            path = tg_pull(task["file_id"], str(WORK / "ssh_extract_src.dat"))
+        else:
+            finish(task, "error", err="no source — send a dump link or a file"); return
+        st("scan", 96, msg="filtering the ssh lines (streamed)…", file=Path(path).name)
+        hits = ssh_hits(path)
+        if not hits:
+            finish(task, "error", err="no ssh host:port:user:pass lines in the source")
+            return
+        if stop():
+            finish(task, "cancelled"); return
+
+        rf = OUT / "ssh_extract_results.txt"
+        with open(rf, "w", encoding="utf-8", errors="ignore") as fh:
+            fh.write("=== SSH EXTRACT — SUMMARY ===\n"
+                     "Extracted : %d\n"
+                     "Ports     : %s\n"
+                     "Date      : %s\n\n"
+                     "=== SSH TARGETS ===\n%s" % (
+                         len(hits), ", ".join(SSH_PORTS),
+                         time.strftime("%Y-%m-%d %H:%M:%S"),
+                         "".join("%s:%s:%s:%s\n" % e for e in hits)))
+        lf = write_ssh_list(str(OUT / "ssh_extract.txt"), hits,
+                             "SSH — EXTRACTED TARGETS")
+        st("vps_pack", 99, total=len(hits))
+        sent = upload(str(rf), "📋 SSH EXTRACT — %d targets" % len(hits))
+        sent2 = upload(lf, "🔎 SSH — %d extracted targets (port 22 / 2222)" % len(hits))
+        finish(task, "done", total=len(hits), sent=1 if sent else 0,
+               working=len(hits))
         return
 
     if kind == "vps_verify":
@@ -3606,6 +3783,46 @@ def batch_panels_all(task, paths, total_bytes=0):
            mode=task.get("mode"))
 
 
+def batch_ssh_extract(task, paths, total_bytes=0):
+    """Extract the SSH targets of every file of the batch."""
+    t0 = time.time()
+
+    st("scan", 72, msg="filtering the ssh lines (streamed)…",
+       files_total=len(paths))
+    hits = []
+    seen = set()
+    for path in paths:
+        for e in ssh_hits(path):
+            if e in seen:
+                continue
+            seen.add(e)
+            hits.append(e)
+    if not hits:
+        finish(task, "error",
+               err="no ssh host:port:user:pass lines in the batch")
+        return
+
+    rf = OUT / "ssh_extract_results.txt"
+    with open(rf, "w", encoding="utf-8", errors="ignore") as fh:
+        fh.write("=== SSH EXTRACT — BATCH SUMMARY ===\n"
+                 "Files     : %d\n"
+                 "Extracted : %d\n"
+                 "Ports     : %s\n"
+                 "Date      : %s\n\n"
+                 "=== SSH TARGETS ===\n%s" % (
+                     len(paths), len(hits), ", ".join(SSH_PORTS),
+                     time.strftime("%Y-%m-%d %H:%M:%S"),
+                     "".join("%s:%s:%s:%s\n" % e for e in hits)))
+    lf = write_ssh_list(str(OUT / "ssh_extract.txt"), hits,
+                         "SSH — EXTRACTED TARGETS")
+
+    st("vps_pack", 99, total=len(hits))
+    sent = upload(str(rf), "📋 SSH EXTRACT — %d targets" % len(hits))
+    upload(lf, "🔎 SSH — %d extracted targets (port 22 / 2222)" % len(hits))
+    finish(task, "done", total=len(hits), sent=1 if sent else 0,
+           files=len(paths), bytes=total_bytes, mode=task.get("mode"))
+
+
 def batch_extract(task, paths, total_bytes=0):
     """Extract every archive of the batch, then search the whole set at once."""
     passwords = task.get("passwords") or []
@@ -3728,6 +3945,8 @@ def process_batch(task):
         batch_panels(task, paths, virtl=True, total_bytes=total_bytes)
     elif mode == "vps_all":
         batch_panels_all(task, paths, total_bytes=total_bytes)
+    elif mode == "ssh_extract":
+        batch_ssh_extract(task, paths, total_bytes=total_bytes)
     elif mode == "extract":
         batch_extract(task, paths, total_bytes=total_bytes)
     else:
@@ -3950,7 +4169,7 @@ def main():
     task = dict(_TASK_) if _TASK_ else {}
     if task.get("url") and task.get("fallback_url"):
         task["url"] = prefer_direct(task.get("url"), task.get("fallback_url"))
-    if task.get("kind") in ("vps_promox", "vps_check", "vps_virtl", "vps_verify", "vps_all"):
+    if task.get("kind") in ("vps_promox", "vps_check", "vps_virtl", "vps_verify", "vps_all", "ssh_extract"):
         process_vps(task)
         return
     if task.get("kind") == "batch":

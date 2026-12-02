@@ -4,3 +4,24 @@
 2026/12/02 17:37:44 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/02 17:37:44 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/02 17:37:44 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/12/02 17:37:44 [Tunnel] Started cloudflared tunnel process (PID: 2245)
+2026/12/02 17:37:45 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/02 17:37:45 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/02 17:37:46 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/02 17:37:46 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/02 17:37:47 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/02 17:37:47 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/02 17:37:48 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/02 17:37:48 [Tunnel] Detected quick tunnel endpoint: https://counsel-ambassador-commit-coding.trycloudflare.com (verifying DNS & health...)
+2026/12/02 17:37:49 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/02 17:37:49 [Tunnel] ✅ Active & verified public stream URL: https://counsel-ambassador-commit-coding.trycloudflare.com
+2026/12/02 17:37:49 [Main] Cloudflare tunnel ready: https://counsel-ambassador-commit-coding.trycloudflare.com
+2026/12/02 17:37:50 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/02 17:37:53 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/02 17:37:56 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/02 17:37:57 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/02 17:37:59 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/02 17:38:00 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/02 17:38:04 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/02 17:38:04 [BotManager] Notice: timeout waiting for bot startup
+stream url: https://counsel-ambassador-commit-coding.trycloudflare.com

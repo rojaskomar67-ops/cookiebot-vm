@@ -30,3 +30,17 @@
 2026/12/04 10:21:55 [Tunnel] cloudflared exited, restarting in 2s...
 2026/12/04 10:21:57 [Tunnel] Started cloudflared tunnel process (PID: 2520)
 2026/12/04 10:21:58 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/04 10:22:00 [Tunnel] Detected quick tunnel endpoint: https://coordinates-story-modifications-dimensions.trycloudflare.com (verifying DNS & health...)
+2026/12/04 10:22:01 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/04 10:22:01 [BotManager] Notice: timeout waiting for bot startup
+2026/12/04 10:22:03 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/04 10:22:05 [Tunnel] ✅ Active & verified public stream URL: https://coordinates-story-modifications-dimensions.trycloudflare.com
+2026/12/04 10:22:08 [SessionPool] Session authenticated: token ...xIPEH4
+2026/12/04 10:22:08 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/04 10:22:09 [SessionPool] Notice: Token ...W8ucgY handshake still in progress (exceeded 30s), continuing in background
+2026/12/04 10:22:09 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/04 10:22:15 [SessionPool] Session authenticated: token ...xIPEH4
+2026/12/04 10:22:15 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/04 10:22:21 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/04 10:22:21 [SessionPool] Session authenticated: token ...xIPEH4
+stream url: https://coordinates-story-modifications-dimensions.trycloudflare.com

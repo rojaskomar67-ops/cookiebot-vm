@@ -1,5 +1,3 @@
-2026/12/04 10:21:46 [SessionPool] Session authenticated: token ...o9uj6I
-2026/12/04 10:21:46 [Tunnel] Started cloudflared tunnel process (PID: 2494)
 2026/12/04 10:21:48 [Tunnel] cloudflared exited, restarting in 2s...
 2026/12/04 10:21:48 [SessionPool] Session authenticated: token ...jNcARk
 2026/12/04 10:21:50 [Tunnel] Started cloudflared tunnel process (PID: 2506)
@@ -58,3 +56,5 @@
 2026/12/04 10:24:53 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/04 10:25:08 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/04 10:25:23 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/04 10:25:38 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/04 10:25:53 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

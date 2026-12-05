@@ -4,3 +4,24 @@
 2026/12/05 10:55:32 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/05 10:55:32 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/05 10:55:32 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/12/05 10:55:32 [Tunnel] Started cloudflared tunnel process (PID: 2446)
+2026/12/05 10:55:33 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/05 10:55:33 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/05 10:55:34 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/05 10:55:34 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/05 10:55:35 [Tunnel] Detected quick tunnel endpoint: https://led-cartoon-apartment-numeric.trycloudflare.com (verifying DNS & health...)
+2026/12/05 10:55:35 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/05 10:55:35 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/05 10:55:37 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/05 10:55:38 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/05 10:55:38 [Tunnel] ✅ Active & verified public stream URL: https://led-cartoon-apartment-numeric.trycloudflare.com
+2026/12/05 10:55:38 [Main] Cloudflare tunnel ready: https://led-cartoon-apartment-numeric.trycloudflare.com
+2026/12/05 10:55:39 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/05 10:55:42 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/05 10:55:44 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/05 10:55:45 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/05 10:55:47 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/05 10:55:48 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/05 10:55:51 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/05 10:55:53 [BotManager] Notice: timeout waiting for bot startup
+stream url: https://led-cartoon-apartment-numeric.trycloudflare.com

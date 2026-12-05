@@ -1,6 +1,4 @@
 2026/12/05 01:56:09 ======================================================
-2026/12/05 01:56:09 ⚡ Sukuna ULP / Logs Master Bot (Go + Stream Engine)
-2026/12/05 01:56:09 ======================================================
 2026/12/05 01:56:09 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/05 01:56:09 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/05 01:56:09 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
@@ -57,3 +55,6 @@
 2026/12/05 01:57:53 [Bot] login attempt 4/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
 2026/12/05 01:57:54 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/05 01:58:09 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/05 01:58:24 [Bot] login attempt 5/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/05 01:58:24 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/05 01:58:39 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

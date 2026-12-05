@@ -1,4 +1,3 @@
-2026/12/05 10:56:27 [SessionPool] Session authenticated: token ...D8oPyU
 2026/12/05 10:56:27 [SessionPool] Session authenticated: token ...m-SIvc
 2026/12/05 10:56:32 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/05 10:56:32 [SessionPool] Notice: Token ...W8ucgY handshake still in progress (exceeded 30s), continuing in background
@@ -58,3 +57,4 @@
 2026/12/05 11:08:17 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/05 11:08:32 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/05 11:08:47 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/05 11:09:02 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

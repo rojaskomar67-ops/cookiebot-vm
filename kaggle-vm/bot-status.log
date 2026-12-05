@@ -50,3 +50,5 @@
 2026/12/05 10:56:32 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/05 10:56:32 [SessionPool] Notice: Token ...W8ucgY handshake still in progress (exceeded 30s), continuing in background
 2026/12/05 10:56:33 [SessionPool] Session authenticated: token ...D8oPyU
+2026/12/05 10:56:45 [Bot] login attempt 3/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/05 10:56:47 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

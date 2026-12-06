@@ -4,3 +4,25 @@
 2026/12/06 01:47:51 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/06 01:47:51 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/06 01:47:51 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/12/06 01:47:51 [Tunnel] Started cloudflared tunnel process (PID: 2402)
+2026/12/06 01:47:52 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/06 01:47:52 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/06 01:47:53 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/06 01:47:53 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/06 01:47:54 [Tunnel] Detected quick tunnel endpoint: https://imports-typing-complex-fuel.trycloudflare.com (verifying DNS & health...)
+2026/12/06 01:47:54 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/06 01:47:54 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/06 01:47:56 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/06 01:47:56 [Tunnel] ✅ Active & verified public stream URL: https://imports-typing-complex-fuel.trycloudflare.com
+2026/12/06 01:47:56 [Main] Cloudflare tunnel ready: https://imports-typing-complex-fuel.trycloudflare.com
+2026/12/06 01:47:57 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/06 01:47:58 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/06 01:48:00 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/06 01:48:03 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/06 01:48:05 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/06 01:48:06 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/06 01:48:06 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/06 01:48:11 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/06 01:48:11 [BotManager] Notice: timeout waiting for bot startup
+2026/12/06 01:48:11 [SessionPool] Session authenticated: token ...3wzBLY
+stream url: https://imports-typing-complex-fuel.trycloudflare.com

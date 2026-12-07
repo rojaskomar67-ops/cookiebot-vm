@@ -1,5 +1,3 @@
-2026/12/07 11:47:58 [Bot] login attempt 2/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
-2026/12/07 11:48:00 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/07 11:48:00 [SessionPool] Session authenticated: token ...l2Zg2o
 2026/12/07 11:48:01 [SessionPool] Session authenticated: token ...xIPEH4
 2026/12/07 11:48:01 [SessionPool] Session authenticated: token ...MJD7wI
@@ -58,3 +56,5 @@
 2026/12/07 11:57:00 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/07 11:57:15 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/07 11:57:30 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/07 11:57:45 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/07 11:58:00 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

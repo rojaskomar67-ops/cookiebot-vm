@@ -29,3 +29,23 @@
 2026/12/08 02:20:28 [SessionPool] Session authenticated: token ...xIPEH4
 2026/12/08 02:20:32 [SessionPool] Session authenticated: token ...jNcARk
 2026/12/08 02:20:35 [SessionPool] Session authenticated: token ...xIPEH4
+2026/12/08 02:20:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/08 02:20:38 [Bot] login attempt 2/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/08 02:20:38 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/08 02:20:41 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/08 02:20:44 [SessionPool] Session authenticated: token ...D8oPyU
+2026/12/08 02:20:48 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/08 02:20:50 [SessionPool] Session authenticated: token ...D8oPyU
+2026/12/08 02:20:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/08 02:20:53 [SessionPool] Notice: Token ...W8ucgY handshake still in progress (exceeded 30s), continuing in background
+2026/12/08 02:20:53 [SessionPool] Session authenticated: token ...MJD7wI
+2026/12/08 02:20:53 [SessionPool] Session authenticated: token ...m-SIvc
+2026/12/08 02:20:53 [SessionPool] Session authenticated: token ...QH8yj8
+2026/12/08 02:20:54 [SessionPool] Session authenticated: token ...m-SIvc
+2026/12/08 02:20:54 [SessionPool] Session authenticated: token ...QH8yj8
+2026/12/08 02:20:54 [SessionPool] Session authenticated: token ...MJD7wI
+2026/12/08 02:20:54 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/08 02:20:55 [SessionPool] Session authenticated: token ...QH8yj8
+2026/12/08 02:20:55 [SessionPool] Session authenticated: token ...m-SIvc
+2026/12/08 02:20:55 [SessionPool] Session authenticated: token ...MJD7wI
+2026/12/08 02:20:56 [SessionPool] Session authenticated: token ...D8oPyU

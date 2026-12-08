@@ -49,3 +49,5 @@
 2026/12/08 02:20:55 [SessionPool] Session authenticated: token ...m-SIvc
 2026/12/08 02:20:55 [SessionPool] Session authenticated: token ...MJD7wI
 2026/12/08 02:20:56 [SessionPool] Session authenticated: token ...D8oPyU
+2026/12/08 02:21:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/08 02:21:08 [Bot] login attempt 3/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s

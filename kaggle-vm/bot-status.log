@@ -1,4 +1,3 @@
-2026/12/08 02:20:44 [SessionPool] Session authenticated: token ...D8oPyU
 2026/12/08 02:20:48 [SessionPool] Session authenticated: token ...3wzBLY
 2026/12/08 02:20:50 [SessionPool] Session authenticated: token ...D8oPyU
 2026/12/08 02:20:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
@@ -58,3 +57,4 @@
 2026/12/08 02:29:52 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/08 02:30:07 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/08 02:30:22 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/08 02:30:37 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

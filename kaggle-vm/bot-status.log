@@ -1,4 +1,3 @@
-2026/12/09 00:51:19 [Tunnel] ✅ Active & verified public stream URL: https://fruits-expansion-disciplines-holes.trycloudflare.com
 2026/12/09 00:51:19 [SessionPool] Session authenticated: token ...3wzBLY
 2026/12/09 00:51:22 [SessionPool] Session authenticated: token ...jNcARk
 2026/12/09 00:51:23 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
@@ -58,3 +57,4 @@
 2026/12/09 00:56:39 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/09 00:56:54 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/09 00:57:09 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/09 00:57:24 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

@@ -4,3 +4,22 @@
 2026/12/09 12:57:06 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/09 12:57:06 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/09 12:57:06 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/12/09 12:57:06 [Tunnel] Started cloudflared tunnel process (PID: 2426)
+2026/12/09 12:57:07 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/09 12:57:07 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/09 12:57:08 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/09 12:57:08 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/09 12:57:09 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/09 12:57:09 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/09 12:57:10 [Tunnel] Detected quick tunnel endpoint: https://style-divided-communities-approximately.trycloudflare.com (verifying DNS & health...)
+2026/12/09 12:57:10 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/09 12:57:12 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/09 12:57:13 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/09 12:57:15 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/09 12:57:20 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/09 12:57:20 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/09 12:57:20 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/09 12:57:21 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/09 12:57:25 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/09 12:57:26 [SessionPool] Session authenticated: token ...jNcARk
+stream url: https://style-divided-communities-approximately.trycloudflare.com

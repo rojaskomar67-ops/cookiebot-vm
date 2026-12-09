@@ -4,3 +4,23 @@
 2026/12/09 00:51:09 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/09 00:51:09 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/09 00:51:09 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/12/09 00:51:10 [Tunnel] Started cloudflared tunnel process (PID: 2430)
+2026/12/09 00:51:11 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/09 00:51:11 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/09 00:51:12 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/09 00:51:12 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/09 00:51:13 [SessionPool] Session authenticated: token ...sdFASw
+2026/12/09 00:51:13 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/09 00:51:13 [Tunnel] Detected quick tunnel endpoint: https://fruits-expansion-disciplines-holes.trycloudflare.com (verifying DNS & health...)
+2026/12/09 00:51:14 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/09 00:51:15 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/09 00:51:16 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/09 00:51:19 [Tunnel] ✅ Active & verified public stream URL: https://fruits-expansion-disciplines-holes.trycloudflare.com
+2026/12/09 00:51:19 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/09 00:51:22 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/09 00:51:23 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/09 00:51:24 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/09 00:51:25 [SessionPool] Session authenticated: token ...3wzBLY
+2026/12/09 00:51:29 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/09 00:51:31 [SessionPool] Session authenticated: token ...3wzBLY
+stream url: https://fruits-expansion-disciplines-holes.trycloudflare.com

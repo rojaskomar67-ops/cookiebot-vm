@@ -52,3 +52,8 @@
 2026/12/10 19:56:28 [SessionPool] Notice: Token ...W8ucgY handshake still in progress (exceeded 30s), continuing in background
 2026/12/10 19:56:40 [Bot] login attempt 3/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
 2026/12/10 19:56:42 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/10 19:56:57 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/10 19:56:58 [SessionPool] Notice: Token ...W8ucgY handshake still in progress (exceeded 30s), continuing in background
+2026/12/10 19:56:58 [Pool] Multi-token startup complete. 33 active sessions in rotation.
+2026/12/10 19:57:11 [Bot] login attempt 4/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/10 19:57:12 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

@@ -1,5 +1,3 @@
-2026/12/10 19:55:34 [Tunnel] ✅ Active & verified public stream URL: https://applied-medieval-parent-alpha.trycloudflare.com
-2026/12/10 19:55:34 [Main] Cloudflare tunnel ready: https://applied-medieval-parent-alpha.trycloudflare.com
 2026/12/10 19:55:39 [SessionPool] Session authenticated: token ...3wzBLY
 2026/12/10 19:55:40 [SessionPool] Session authenticated: token ...jNcARk
 2026/12/10 19:55:40 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
@@ -58,3 +56,5 @@
 2026/12/10 20:00:12 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/10 20:00:27 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
 2026/12/10 20:00:42 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/10 20:00:57 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/10 20:01:12 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x

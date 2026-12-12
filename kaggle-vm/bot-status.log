@@ -4,3 +4,24 @@
 2026/12/12 04:20:55 [MongoDB] No DATABASE_URL provided. Running with in-memory fallback for bot settings.
 2026/12/12 04:20:55 [Pool] Starting background warmup for 12 worker bot tokens...
 2026/12/12 04:20:55 [HTTPServer] Listening on 0.0.0.0:12000 (FQDN: work-1-sgzpufvcrbbuqzvw.prod-runtime.all-hands.dev)...
+2026/12/12 04:20:56 [Tunnel] Started cloudflared tunnel process (PID: 2443)
+2026/12/12 04:20:56 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/12 04:20:56 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/12 04:20:57 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/12 04:20:57 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/12 04:20:59 [SessionPool] Session authenticated: token ...AYs8YA
+2026/12/12 04:20:59 [SessionPool] Session authenticated: token ...o9uj6I
+2026/12/12 04:20:59 [Tunnel] Detected quick tunnel endpoint: https://shoppers-road-catalyst-sprint.trycloudflare.com (verifying DNS & health...)
+2026/12/12 04:21:02 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/12 04:21:02 [Tunnel] ✅ Active & verified public stream URL: https://shoppers-road-catalyst-sprint.trycloudflare.com
+2026/12/12 04:21:02 [Main] Cloudflare tunnel ready: https://shoppers-road-catalyst-sprint.trycloudflare.com
+2026/12/12 04:21:05 [SessionPool] Session authenticated: token ...xIPEH4
+2026/12/12 04:21:05 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/12 04:21:07 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/12 04:21:07 [Bot] login attempt 1/6 failed: rpcDoRequest: rpc error code 400: ACCESS_TOKEN_EXPIRED - retrying in 30s
+2026/12/12 04:21:10 [Relay] telegram 0.0 MB/s, clients 0.0 MB/s, ratio 0.00x
+2026/12/12 04:21:11 [SessionPool] Session authenticated: token ...xIPEH4
+2026/12/12 04:21:11 [SessionPool] Session authenticated: token ...l2Zg2o
+2026/12/12 04:21:13 [SessionPool] Session authenticated: token ...jNcARk
+2026/12/12 04:21:16 [SessionPool] Session authenticated: token ...xIPEH4
+stream url: https://shoppers-road-catalyst-sprint.trycloudflare.com
